@@ -101,13 +101,13 @@ export default function ScopeEstimator({ onScopeChange }) {
       <div className="mt-6 pt-6 border-t border-slate-200 space-y-3">
         <div className="text-xs text-slate-500 font-semibold">Prefer Direct Communication?</div>
         <a
-          href="https://wa.me/919840012345?text=Hello%20HackPro%20Team,%20I%20am%20planning%20a%20hackathon%20and%20need%20details."
+          href="https://wa.me/918189985823?text=Hello%20HackPro%20Team,%20I%20am%20planning%20a%20hackathon%20and%20need%20details."
           target="_blank"
           rel="noopener noreferrer"
           className="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs flex items-center justify-center gap-2 transition shadow-sm"
         >
           <MessageCircle className="w-4 h-4" />
-          <span>Instant Chat on WhatsApp (+91 98400 12345)</span>
+          <span>Instant Chat on WhatsApp (+91 81899 85823)</span>
         </a>
       </div>
     </div>

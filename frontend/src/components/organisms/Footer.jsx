@@ -47,8 +47,8 @@ export default function Footer() {
           <div>
             <h4 className="text-slate-900 font-semibold text-xs uppercase tracking-wider mb-4">Contact Desk</h4>
             <p className="text-xs text-slate-600">Direct inquiries for hackathons and competitive exams:</p>
-            <p className="text-xs text-primary font-semibold mt-2">ops@hackpro-suite.com</p>
-            <p className="text-xs text-slate-500 mt-1">Direct Hotline: +91 98400 12345</p>
+            <a href="mailto:sarvanan@hackpro.in" className="text-xs text-primary font-semibold mt-2 block hover:underline">sarvanan@hackpro.in</a>
+            <a href="tel:+918189985823" className="text-xs text-slate-500 mt-1 block hover:text-slate-800">Direct Hotline: +91 81899 85823</a>
           </div>
         </div>
 
