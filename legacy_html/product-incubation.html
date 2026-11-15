@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deliverables to Products Hub | Post-Hackathon Incubation | HACKPRO</title>
+  <meta name="description" content="Transform raw hackathon deliverables into viable, production-grade products, MVPs, and incubated startups.">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              DEFAULT: '#2563EB',
+              light: '#3B82F6',
+              dark: '#1D4ED8',
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+            },
+            secondary: {
+              DEFAULT: '#CCFF00',
+              dark: '#84CC16',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body class="bg-slate-50 text-slate-700 selection:bg-secondary selection:text-slate-900">
+
+  <!-- NAVIGATION HEADER -->
+  <nav class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-md">
+            <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-2xl font-bold tracking-tight text-slate-900">HACK<span class="text-primary">PRO</span></span>
+            <span class="hidden sm:block text-[11px] font-normal text-slate-500">Platform & Operations Engine</span>
+          </div>
+        </a>
+
+        <div class="hidden lg:flex items-center space-x-8 text-sm font-medium">
+          <a href="index.html" class="text-slate-600 hover:text-primary transition">Home</a>
+          <a href="hackathon.html" class="text-slate-600 hover:text-primary transition">Hackathon Suite</a>
+          <a href="coding-exams.html" class="text-slate-600 hover:text-primary transition">Coding & Exams</a>
+          <a href="product-incubation.html" class="text-primary border-b-2 border-primary pb-1 flex items-center gap-2">
+            Deliverables to Products
+            <span class="text-[11px] font-medium bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200">Incubation</span>
+          </a>
+          <a href="how-it-works.html" class="text-slate-600 hover:text-primary transition">Workflow</a>
+          <a href="about.html" class="text-slate-600 hover:text-primary transition">About Us</a>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-3">
+          <a href="contact.html" class="btn-primary-formal">
+            Start Incubation
+          </a>
+        </div>
+
+        <div class="lg:hidden">
+          <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Home</a>
+      <a href="hackathon.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Hackathon Suite</a>
+      <a href="coding-exams.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Coding & Exams</a>
+      <a href="product-incubation.html" class="block px-3 py-2 rounded-md text-base font-medium text-primary bg-blue-50">Deliverables to Products</a>
+      <a href="how-it-works.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Workflow & Tech</a>
+      <a href="about.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">About Us</a>
+      <div class="pt-2">
+        <a href="contact.html" class="block w-full text-center px-4 py-2.5 rounded-lg text-sm font-semibold bg-primary text-white">
+          Start Incubation
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="py-16 lg:py-24 relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl">
+        <div class="badge-soft mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Post-Event Incubation & Productization</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
+          Converting Raw Hackathon Deliverables into <span class="text-primary font-extrabold">Shipped Products.</span>
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+          The true return on investment for colleges and hackathon sponsors is not just a weekend certificate—it is creating enduring technology. We provide a post-hackathon incubation system that audits, refactors, and guides top team deliverables into viable MVPs and funded ventures.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="contact.html" class="btn-primary-formal">
+            Set Up Incubation for Your Event
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE 4-PHASE PRODUCT CONVERSION PROCESS -->
+  <section class="py-20 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-semibold text-primary bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">The Transformation Engine</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-3">From 24-Hour Code to Production Grade</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Phase 1 -->
+        <div class="card-soft p-8 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-xl bg-primary text-white font-bold text-base flex items-center justify-center shadow-sm">01</span>
+            <span class="text-xs text-slate-500 bg-slate-100 px-3 py-1 rounded-full font-medium">Week 1: Post-Event</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Automated Code & Architecture Audit</h3>
+          <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+            Hackathon code is famously rushed. Our automated pipelines scan the top submissions for security vulnerabilities, hardcoded API keys, unindexed database queries, and architectural bottlenecks, generating an instant "Production Readiness Score".
+          </p>
+          <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-2 text-xs text-primary font-medium">
+            <span>• Docker Containerization</span>
+            <span>• Secret Key Sanitization</span>
+            <span>• CI/CD Pipeline</span>
+          </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="card-soft p-8 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-xl bg-primary text-white font-bold text-base flex items-center justify-center shadow-sm">02</span>
+            <span class="text-xs text-slate-500 bg-slate-100 px-3 py-1 rounded-full font-medium">Weeks 2–4</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">90-Day MVP Roadmap & User Testing</h3>
+          <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+            We work with the winning teams to distill their hackathon pitch into a concrete 90-day execution spec: identifying true product-market fit, establishing user testing cohorts on campus, and prioritizing core features over demo eye-candy.
+          </p>
+          <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-2 text-xs text-primary font-medium">
+            <span>• User Flow Diagrams</span>
+            <span>• Cloud Credits Support</span>
+            <span>• Sprint Roadmaps</span>
+          </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="card-soft p-8 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-xl bg-primary text-white font-bold text-base flex items-center justify-center shadow-sm">03</span>
+            <span class="text-xs text-slate-500 bg-slate-100 px-3 py-1 rounded-full font-medium">Month 2</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">IP Governance & College Incubation Handshake</h3>
+          <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+            Eliminate legal ambiguity. We help student creators and institutions establish clear intellectual property ownership agreements, licensing structures, and seamless onboarding into university entrepreneurship cells.
+          </p>
+          <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-2 text-xs text-primary font-medium">
+            <span>• Clean IP Assignment</span>
+            <span>• Incorporation Support</span>
+            <span>• Mentor Matching</span>
+          </div>
+        </div>
+
+        <!-- Phase 4 -->
+        <div class="card-soft p-8 border-2 border-primary/30 bg-blue-50/40 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-xl bg-secondary text-slate-900 font-bold text-base flex items-center justify-center border border-lime-400 shadow-sm">04</span>
+            <span class="text-xs text-slate-900 bg-secondary px-3 py-1 rounded-full font-semibold">Month 3+</span>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Investor Demo Day & Grant Pipeline</h3>
+          <p class="text-slate-700 text-sm mt-3 leading-relaxed">
+            The finished product is connected to our curated network of angel syndicates, corporate innovation funds, and government grant programs (such as Startup India, NIDHI Prayas, and global seed funds).
+          </p>
+          <div class="mt-4 pt-4 border-t border-blue-200 flex flex-wrap gap-2 text-xs text-primary font-semibold">
+            <span>• Investor Pitch Deck</span>
+            <span>• Live Seed Demo Day</span>
+            <span>• Commercial Pilot Contracts</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOCKUP SHOWCASE OF INCUBATED DELIVERABLES -->
+  <section class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-semibold text-primary bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">Proof of Concept</span>
+        <h2 class="text-3xl font-bold text-slate-900 mt-3">From Hackathon Deliverables to Real Products</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Project 1 -->
+        <div class="card-soft rounded-2xl p-6">
+          <div class="flex justify-between items-center text-xs text-slate-500 mb-3 font-medium">
+            <span>Track: Health-Tech</span>
+            <span class="text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Live On Campus</span>
+          </div>
+          <h4 class="text-lg font-bold text-slate-900">MediPulse AI</h4>
+          <p class="text-slate-600 text-xs mt-2 leading-relaxed">
+            Started as a 24-hr emergency triage bot at a university hackathon. Refactored into a HIPAA-compliant clinic appointment & symptom queue system now serving 3,500 students daily.
+          </p>
+          <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center text-xs">
+            <span class="text-slate-500">Milestone:</span>
+            <span class="text-emerald-700 font-semibold">Seed Grant Recipient</span>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="card-soft rounded-2xl p-6">
+          <div class="flex justify-between items-center text-xs text-slate-500 mb-3 font-medium">
+            <span>Track: FinTech</span>
+            <span class="text-primary font-semibold bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">MVP Shipped</span>
+          </div>
+          <h4 class="text-lg font-bold text-slate-900">CrediChain Ledger</h4>
+          <p class="text-slate-600 text-xs mt-2 leading-relaxed">
+            Built during a 36-hr corporate hackathon to automate micro-invoice financing. Cleaned contract logic, completed formal smart-contract verification, and secured private beta bank pilot.
+          </p>
+          <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center text-xs">
+            <span class="text-slate-500">Milestone:</span>
+            <span class="text-primary font-semibold">Audited & Dockerized</span>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="card-soft rounded-2xl p-6">
+          <div class="flex justify-between items-center text-xs text-slate-500 mb-3 font-medium">
+            <span>Track: DevTools</span>
+            <span class="text-amber-800 font-semibold bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">In Incubation</span>
+          </div>
+          <h4 class="text-lg font-bold text-slate-900">DevBench Sandbox</h4>
+          <p class="text-slate-600 text-xs mt-2 leading-relaxed">
+            A real-time browser collaborative terminal prototype. Through our 90-day incubation pipeline, received architecture mentorship and cloud credits, now adopted by 12 tech bootcamps.
+          </p>
+          <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center text-xs">
+            <span class="text-slate-500">Milestone:</span>
+            <span class="text-amber-800 font-semibold">Phase 3 Incubation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-blue-700 text-white text-center">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-white">Make Your Next Hackathon Leave a Lasting Legacy.</h2>
+      <p class="text-blue-100 mt-2 text-base">Incorporate our Deliverables-to-Product incubation module into your upcoming event package.</p>
+      <div class="mt-8 flex justify-center gap-4">
+        <a href="contact.html" class="btn-accent-lime">
+          Discuss Post-Hackathon Incubation
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-10 text-sm text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center">
+      <div class="text-slate-900 font-bold text-xl">HACK<span class="text-primary">PRO</span></div>
+      <div class="mt-4 sm:mt-0 text-xs text-slate-500">&copy; 2026 HACKPRO Technologies. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

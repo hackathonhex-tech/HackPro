@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding Assessment & Exam Engine | HACKPRO</title>
+  <meta name="description" content="High-concurrency online coding exam platform: multi-language sandboxed compiler, automated test cases, AST plagiarism detection, and live leaderboards.">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              DEFAULT: '#2563EB',
+              light: '#3B82F6',
+              dark: '#1D4ED8',
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+            },
+            secondary: {
+              DEFAULT: '#CCFF00',
+              dark: '#84CC16',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body class="bg-slate-50 text-slate-700 selection:bg-secondary selection:text-slate-900">
+
+  <!-- NAVIGATION HEADER -->
+  <nav class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-md">
+            <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-2xl font-bold tracking-tight text-slate-900">HACK<span class="text-primary">PRO</span></span>
+            <span class="hidden sm:block text-[11px] font-normal text-slate-500">Platform & Operations Engine</span>
+          </div>
+        </a>
+
+        <div class="hidden lg:flex items-center space-x-8 text-sm font-medium">
+          <a href="index.html" class="text-slate-600 hover:text-primary transition">Home</a>
+          <a href="hackathon.html" class="text-slate-600 hover:text-primary transition">Hackathon Suite</a>
+          <a href="coding-exams.html" class="text-primary border-b-2 border-primary pb-1">Coding & Exams</a>
+          <a href="product-incubation.html" class="text-slate-600 hover:text-primary transition flex items-center gap-2">
+            Deliverables to Products
+            <span class="text-[11px] font-medium bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200">Incubation</span>
+          </a>
+          <a href="how-it-works.html" class="text-slate-600 hover:text-primary transition">Workflow</a>
+          <a href="about.html" class="text-slate-600 hover:text-primary transition">About Us</a>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-3">
+          <a href="contact.html" class="btn-primary-formal">
+            Request Exam Sandbox
+          </a>
+        </div>
+
+        <div class="lg:hidden">
+          <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Home</a>
+      <a href="hackathon.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Hackathon Suite</a>
+      <a href="coding-exams.html" class="block px-3 py-2 rounded-md text-base font-medium text-primary bg-blue-50">Coding & Exams</a>
+      <a href="product-incubation.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Deliverables to Products</a>
+      <a href="how-it-works.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Workflow & Tech</a>
+      <a href="about.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">About Us</a>
+      <div class="pt-2">
+        <a href="contact.html" class="block w-full text-center px-4 py-2.5 rounded-lg text-sm font-semibold bg-primary text-white">
+          Request Exam Sandbox
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="py-16 lg:py-24 relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl">
+        <div class="badge-soft mb-6">
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+          <span>Scalable Compiler & Examination Engine</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
+          Conduct Coding Competitions & <span class="text-primary font-extrabold">Exams with Absolute Integrity.</span>
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+          Whether you need a 3,000-student preliminary knockout contest for a college hackathon or a proctored university semester exam, our isolated sandbox executes code securely with sub-second feedback and anti-cheat shields.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="contact.html" class="btn-primary-formal">
+            Book Coding Exam Demo
+          </a>
+          <a href="#interactive-compiler" class="btn-secondary-formal">
+            Try Compiler Sandbox &darr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE COMPILER BENCHMARK DEMO -->
+  <section id="interactive-compiler" class="py-16 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-semibold text-primary bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">Interactive Sandbox</span>
+        <h2 class="text-3xl font-bold text-slate-900 mt-3">Live Code Evaluation Simulation</h2>
+        <p class="text-slate-600 text-sm mt-2">Test how our backend validates solutions against multiple test cases and checks for plagiarism.</p>
+      </div>
+
+      <div class="max-w-4xl mx-auto card-soft overflow-hidden shadow-lg border border-slate-300">
+        <!-- Editor Header -->
+        <div class="bg-slate-100 px-6 py-3.5 border-b border-slate-200 flex flex-wrap justify-between items-center gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-red-400"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+            <span class="text-xs text-slate-700 font-semibold ml-2">Problem #104: Optimal Network Path [Evaluation Benchmark]</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-primary font-medium bg-white px-3 py-1 rounded-full border border-blue-200 shadow-sm">Python 3.12 (Isolated Sandbox)</span>
+          </div>
+        </div>
+
+        <!-- Code View -->
+        <div class="p-6 bg-slate-900 text-sm text-slate-200 leading-relaxed overflow-x-auto border-b border-slate-800">
+<pre style="font-family: 'Poppins', sans-serif;"><span class="text-purple-400">def</span> <span class="text-secondary font-semibold">find_optimal_path</span>(nodes: int, edges: list) -> int:
+    # Fast Dijkstra + Priority Queue with Memory Bound &lt; 256MB
+    graph = collections.defaultdict(list)
+    for u, v, weight in edges:
+        graph[u].append((v, weight))
+        graph[v].append((u, weight))
+        
+    pq = [(0, 0)] # (cost, node)
+    visited = {}
+    while pq:
+        cost, u = heapq.heappop(pq)
+        if u in visited: continue
+        visited[u] = cost
+        for v, w in graph[u]:
+            if v not in visited:
+                heapq.heappush(pq, (cost + w, v))
+    return visited.get(nodes - 1, -1)</pre>
+        </div>
+
+        <!-- Action Bar & Results -->
+        <div class="p-6 bg-white">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+            <div>
+              <span class="text-xs text-slate-500 font-medium">Execution Status:</span>
+              <span class="text-xs text-emerald-600 ml-1 font-semibold">Containers Ready</span>
+            </div>
+            <button id="run-code-btn" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white font-medium text-sm shadow-sm transition flex items-center justify-center">
+              <span>Run Test Cases & Verify</span>
+            </button>
+          </div>
+
+          <div id="test-results-box" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500">
+            Click "Run Test Cases & Verify" to simulate sandbox container spin-up, hidden test evaluation, and AST plagiarism scanning.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASSESSMENT CAPABILITIES -->
+  <section class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-semibold text-primary bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">System Specifications</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-3">Built for Extreme Scale & Fair Play</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="card-soft p-6">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-primary flex items-center justify-center font-bold mb-4 border border-blue-100">
+            01
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">40+ Languages Supported</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            From modern C++20 and Java 21 to Python 3.12, Rust, Go, SQL query testing, and TypeScript. Each run executes in an ephemeral container with strict CPU quotas.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card-soft p-6">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-primary flex items-center justify-center font-bold mb-4 border border-blue-100">
+            02
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">AI & AST Plagiarism Detection</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            Our Abstract Syntax Tree parser detects code structure matching even when students rename variables, change loops to recursion, or remove comments.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card-soft p-6">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-primary flex items-center justify-center font-bold mb-4 border border-blue-100">
+            03
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Full-Screen Lockdown & Proctoring</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            Detect tab switches, external monitor connections, keyboard copy/paste injection, and record webcam face presence snapshots during official exams.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card-soft p-6">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-primary flex items-center justify-center font-bold mb-4 border border-blue-100">
+            04
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Real-Time Live Leaderboard</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            Configurable scoring modes: ACM-ICPC penalty rules, partial points per test-case, or sprint speed bonuses. Optional leaderboard freeze during the final 30 minutes.
+          </p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card-soft p-6">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-primary flex items-center justify-center font-bold mb-4 border border-blue-100">
+            05
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Curated Problem Bank or Custom Uploads</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            Choose from our pre-tested bank of 2,500+ data structures, algorithms, and system design questions, or upload your own confidential questions with custom test-case generators.
+          </p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card-soft p-6 border-2 border-primary/30 bg-blue-50/40">
+          <div class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center font-bold mb-4 shadow-sm">
+            06
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Instant Exam Analytics Export</h3>
+          <p class="text-slate-700 text-sm mt-2 leading-relaxed">
+            Download comprehensive student performance sheets, compilation error distribution, time spent per problem, and student code diffs for university records.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-blue-700 text-white text-center">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-white">Need to Host a Screening Round or University Exam?</h2>
+      <p class="text-blue-100 mt-2 text-base">We set up the questions, student rosters, compiler clusters, and proctoring controls within 24 hours.</p>
+      <div class="mt-8 flex justify-center gap-4">
+        <a href="contact.html" class="btn-accent-lime">
+          Schedule Exam Platform Setup
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-10 text-sm text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center">
+      <div class="text-slate-900 font-bold text-xl">HACK<span class="text-primary">PRO</span></div>
+      <div class="mt-4 sm:mt-0 text-xs text-slate-500">&copy; 2026 HACKPRO Technologies. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

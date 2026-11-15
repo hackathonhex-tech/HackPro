@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Architecture & Event Workflow | HACKPRO</title>
+  <meta name="description" content="Step-by-step technical architecture and operational playbook for deploying HackPro at your institution or enterprise.">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              DEFAULT: '#2563EB',
+              light: '#3B82F6',
+              dark: '#1D4ED8',
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+            },
+            secondary: {
+              DEFAULT: '#CCFF00',
+              dark: '#84CC16',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body class="bg-slate-50 text-slate-700 selection:bg-secondary selection:text-slate-900">
+
+  <!-- NAVIGATION HEADER -->
+  <nav class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-md">
+            <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-2xl font-bold tracking-tight text-slate-900">HACK<span class="text-primary">PRO</span></span>
+            <span class="hidden sm:block text-[11px] font-normal text-slate-500">Platform & Operations Engine</span>
+          </div>
+        </a>
+
+        <div class="hidden lg:flex items-center space-x-8 text-sm font-medium">
+          <a href="index.html" class="text-slate-600 hover:text-primary transition">Home</a>
+          <a href="hackathon.html" class="text-slate-600 hover:text-primary transition">Hackathon Suite</a>
+          <a href="coding-exams.html" class="text-slate-600 hover:text-primary transition">Coding & Exams</a>
+          <a href="product-incubation.html" class="text-slate-600 hover:text-primary transition flex items-center gap-2">
+            Deliverables to Products
+            <span class="text-[11px] font-medium bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200">Incubation</span>
+          </a>
+          <a href="how-it-works.html" class="text-primary border-b-2 border-primary pb-1">Workflow</a>
+          <a href="about.html" class="text-slate-600 hover:text-primary transition">About Us</a>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-3">
+          <a href="contact.html" class="btn-primary-formal">
+            Book Event Demo
+          </a>
+        </div>
+
+        <div class="lg:hidden">
+          <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Home</a>
+      <a href="hackathon.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Hackathon Suite</a>
+      <a href="coding-exams.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Coding & Exams</a>
+      <a href="product-incubation.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Deliverables to Products</a>
+      <a href="how-it-works.html" class="block px-3 py-2 rounded-md text-base font-medium text-primary bg-blue-50">Workflow & Tech</a>
+      <a href="about.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">About Us</a>
+      <div class="pt-2">
+        <a href="contact.html" class="block w-full text-center px-4 py-2.5 rounded-lg text-sm font-semibold bg-primary text-white">
+          Book Event Demo
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="py-16 lg:py-24 relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl">
+        <div class="badge-soft mb-6">
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+          <span>Structured Deployment Plan</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
+          How HackPro Deploys at <span class="text-primary font-extrabold">Your Institution.</span>
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+          From the initial kickoff call to post-event incubation handover, here is the exact chronological timeline of how we handle your platform, server clusters, on-ground hardware, and deliverables.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE ROADMAP -->
+  <section class="py-20 bg-white border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="space-y-12 relative before:absolute before:inset-0 before:left-6 md:before:left-1/2 before:w-0.5 before:bg-blue-200">
+        
+        <!-- Step 1 -->
+        <div class="relative flex flex-col md:flex-row items-center gap-8">
+          <div class="w-full md:w-1/2 md:text-right order-2 md:order-1 card-soft p-6">
+            <span class="text-xs font-semibold text-primary">T-30 Days</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-1">Kickoff & Custom Portal Configuration</h3>
+            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+              We provision your dedicated subdomain, integrate college logos and sponsors, configure team size boundaries, and activate payment gateway or scholarship criteria.
+            </p>
+          </div>
+          <div class="z-10 w-10 h-10 rounded-full bg-primary border-4 border-white flex items-center justify-center text-white font-bold text-sm shadow-md order-1 md:order-2 shrink-0">
+            01
+          </div>
+          <div class="w-full md:w-1/2 order-3 hidden md:block"></div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative flex flex-col md:flex-row items-center gap-8">
+          <div class="w-full md:w-1/2 order-3 md:order-1 hidden md:block"></div>
+          <div class="z-10 w-10 h-10 rounded-full bg-primary border-4 border-white flex items-center justify-center text-white font-bold text-sm shadow-md order-1 md:order-2 shrink-0">
+            02
+          </div>
+          <div class="w-full md:w-1/2 order-2 md:order-3 card-soft p-6">
+            <span class="text-xs font-semibold text-primary">T-14 Days</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-1">Shortlisting & Encrypted QR Pass Dispatch</h3>
+            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+              Automated scoring filters or coding preliminary rounds determine the shortlisted teams. Every finalist is issued an encrypted dynamic QR code on their dashboard and WhatsApp.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative flex flex-col md:flex-row items-center gap-8">
+          <div class="w-full md:w-1/2 md:text-right order-2 md:order-1 card-soft p-6 border-2 border-primary/40 bg-blue-50/40">
+            <span class="text-xs font-semibold text-primary">T-0 (Event Morning)</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-1">On-Ground QR Check-in & Badge Sync</h3>
+            <p class="text-slate-700 text-sm mt-2 leading-relaxed">
+              Our hardware and scanner app authenticate attendees in 1.2s. Offline sync ensures that even if local campus Wi-Fi drops, entry desk lines never freeze.
+            </p>
+          </div>
+          <div class="z-10 w-10 h-10 rounded-full bg-blue-600 text-white border-4 border-white flex items-center justify-center font-bold text-sm shadow-md order-1 md:order-2 shrink-0">
+            03
+          </div>
+          <div class="w-full md:w-1/2 order-3 hidden md:block"></div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="relative flex flex-col md:flex-row items-center gap-8">
+          <div class="w-full md:w-1/2 order-3 md:order-1 hidden md:block"></div>
+          <div class="z-10 w-10 h-10 rounded-full bg-primary border-4 border-white flex items-center justify-center text-white font-bold text-sm shadow-md order-1 md:order-2 shrink-0">
+            04
+          </div>
+          <div class="w-full md:w-1/2 order-2 md:order-3 card-soft p-6">
+            <span class="text-xs font-semibold text-primary">Hour 0 to Hour 24/36</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-1">Problem Statement Release & Checkpoints</h3>
+            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+              Problem statements unlock on synchronized countdown. Milestone checkpoint reviews (Ideation, Architecture, Prototype) are graded in real-time by assigned mentors.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="relative flex flex-col md:flex-row items-center gap-8">
+          <div class="w-full md:w-1/2 md:text-right order-2 md:order-1 card-soft p-6">
+            <span class="text-xs font-semibold text-primary">Hour 24+</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-1">Deliverable Ingestion & Multi-Judge Scoring</h3>
+            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+              Strict cut-off lock on GitHub commits, video demos, and slide uploads. Judges receive normalized evaluation sheets that prevent personal grading bias.
+            </p>
+          </div>
+          <div class="z-10 w-10 h-10 rounded-full bg-primary border-4 border-white flex items-center justify-center text-white font-bold text-sm shadow-md order-1 md:order-2 shrink-0">
+            05
+          </div>
+          <div class="w-full md:w-1/2 order-3 hidden md:block"></div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="relative flex flex-col md:flex-row items-center gap-8">
+          <div class="w-full md:w-1/2 order-3 md:order-1 hidden md:block"></div>
+          <div class="z-10 w-10 h-10 rounded-full bg-blue-600 text-white border-4 border-white flex items-center justify-center font-bold text-sm shadow-md order-1 md:order-2 shrink-0">
+            06
+          </div>
+          <div class="w-full md:w-1/2 order-2 md:order-3 card-soft p-6 border-2 border-primary/40 bg-blue-50/40">
+            <span class="text-xs font-semibold text-primary">T+7 Days & Beyond</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-1">Product Incubation & Seed Connect</h3>
+            <p class="text-slate-700 text-sm mt-2 leading-relaxed">
+              Winning codebases are handed over to our incubation pipeline for code refactoring, IP governance, and matching with startup grants.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ORGANIZER FAQ ACCORDION -->
+  <section class="py-20 bg-slate-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-semibold text-primary bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">Frequently Asked Questions</span>
+        <h2 class="text-3xl font-bold text-slate-900 mt-3">Technical & Operational Inquiries</h2>
+      </div>
+
+      <div class="space-y-4">
+        <div class="card-soft overflow-hidden">
+          <button class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center text-slate-900 font-semibold text-sm sm:text-base focus:outline-none">
+            <span>What happens if campus Wi-Fi or internet goes down during entrance check-in?</span>
+            <svg class="faq-icon w-5 h-5 text-primary transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="hidden px-6 pb-4 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100 pt-3">
+            Our QR scanner client caches the entire encrypted participant roster locally. Check-in operations continue offline with zero latency, and changes automatically push to the cloud the moment connectivity resumes.
+          </div>
+        </div>
+
+        <div class="card-soft overflow-hidden">
+          <button class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center text-slate-900 font-semibold text-sm sm:text-base focus:outline-none">
+            <span>Can we host multiple parallel problem statement tracks (e.g. AI, Web3, IoT)?</span>
+            <svg class="faq-icon w-5 h-5 text-primary transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="hidden px-6 pb-4 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100 pt-3">
+            Yes. You can configure unlimited tracks with track-specific problem attachments, independent mentor assignments, and isolated judging leaderboards.
+          </div>
+        </div>
+
+        <div class="card-soft overflow-hidden">
+          <button class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center text-slate-900 font-semibold text-sm sm:text-base focus:outline-none">
+            <span>How do you handle coding exam compiler scale during peak submission surges?</span>
+            <svg class="faq-icon w-5 h-5 text-primary transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="hidden px-6 pb-4 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100 pt-3">
+            Our execution engine runs on auto-scaling worker nodes. Code submissions are placed into a high-throughput queue with isolated Docker workers, guaranteeing evaluation results in under 2 seconds even with 5,000+ simultaneous coders.
+          </div>
+        </div>
+
+        <div class="card-soft overflow-hidden">
+          <button class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center text-slate-900 font-semibold text-sm sm:text-base focus:outline-none">
+            <span>Who owns the IP of deliverables converted in your Product Incubation pipeline?</span>
+            <svg class="faq-icon w-5 h-5 text-primary transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="hidden px-6 pb-4 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100 pt-3">
+            The intellectual property remains 100% with the student creators and the host institution or corporate sponsor according to your pre-agreed event charter. We serve strictly as technical auditors, accelerators, and incubation facilitators.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-blue-700 text-white text-center">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-white">Ready to Map Out Your Event Timeline?</h2>
+      <p class="text-blue-100 mt-2 text-base">Get in touch to lock in your preferred dates and portal setup.</p>
+      <div class="mt-8 flex justify-center gap-4">
+        <a href="contact.html" class="btn-accent-lime">
+          Build Event Plan & Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-10 text-sm text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center">
+      <div class="text-slate-900 font-bold text-xl">HACK<span class="text-primary">PRO</span></div>
+      <div class="mt-4 sm:mt-0 text-xs text-slate-500">&copy; 2026 HACKPRO Technologies. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

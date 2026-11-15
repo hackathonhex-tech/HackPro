@@ -1,0 +1,24 @@
+{
+  "name": "hackpro-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HackPro Platform: End-to-End Hackathon Infrastructure, Coding Assessment Engine & Post-Hackathon Product Incubation",
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:backend": "npm --prefix backend run build",
+    "install:all": "npm install && npm --prefix frontend install && npm --prefix backend install"
+  },
+  "keywords": [
+    "hackathon",
+    "coding-exam",
+    "react",
+    "nextjs",
+    "nosql",
+    "mongodb",
+    "atomic-design"
+  ],
+  "author": "HackPro Engineering Team",
+  "license": "ISC"
+}

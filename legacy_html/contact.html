@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us & Event Blueprint Estimator | HACKPRO</title>
+  <meta name="description" content="Calculate your event operational scope and schedule a direct walkthrough for your hackathon or coding exam.">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              DEFAULT: '#2563EB',
+              light: '#3B82F6',
+              dark: '#1D4ED8',
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+            },
+            secondary: {
+              DEFAULT: '#CCFF00',
+              dark: '#84CC16',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body class="bg-slate-50 text-slate-700 selection:bg-secondary selection:text-slate-900">
+
+  <!-- NAVIGATION HEADER -->
+  <nav class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-md">
+            <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-2xl font-bold tracking-tight text-slate-900">HACK<span class="text-primary">PRO</span></span>
+            <span class="hidden sm:block text-[11px] font-normal text-slate-500">Platform & Operations Engine</span>
+          </div>
+        </a>
+
+        <div class="hidden lg:flex items-center space-x-8 text-sm font-medium">
+          <a href="index.html" class="text-slate-600 hover:text-primary transition">Home</a>
+          <a href="hackathon.html" class="text-slate-600 hover:text-primary transition">Hackathon Suite</a>
+          <a href="coding-exams.html" class="text-slate-600 hover:text-primary transition">Coding & Exams</a>
+          <a href="product-incubation.html" class="text-slate-600 hover:text-primary transition flex items-center gap-2">
+            Deliverables to Products
+            <span class="text-[11px] font-medium bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200">Incubation</span>
+          </a>
+          <a href="how-it-works.html" class="text-slate-600 hover:text-primary transition">Workflow</a>
+          <a href="about.html" class="text-slate-600 hover:text-primary transition">About Us</a>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-3">
+          <a href="contact.html" class="btn-primary-formal">
+            Contact & Planner
+          </a>
+        </div>
+
+        <div class="lg:hidden">
+          <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Home</a>
+      <a href="hackathon.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Hackathon Suite</a>
+      <a href="coding-exams.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Coding & Exams</a>
+      <a href="product-incubation.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Deliverables to Products</a>
+      <a href="how-it-works.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Workflow & Tech</a>
+      <a href="about.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">About Us</a>
+      <div class="pt-2">
+        <a href="contact.html" class="block w-full text-center px-4 py-2.5 rounded-lg text-sm font-semibold bg-primary text-white">
+          Contact & Planner
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="py-16 lg:py-20 relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center max-w-3xl">
+      <div class="badge-soft mb-6">
+        <span class="w-2 h-2 rounded-full bg-primary"></span>
+        <span>Direct Operational Engagement</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
+        Plan Your Event & <span class="text-primary font-extrabold">Get an Architecture Blueprint.</span>
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+        Configure your expected headcount and module requirements below. Submit your parameters to receive a custom execution timeline and direct engineer contact.
+      </p>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE EVENT ESTIMATOR & CONTACT FORM -->
+  <section class="pb-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- LEFT: INTERACTIVE SCOPE ESTIMATOR -->
+        <div class="lg:col-span-5 card-soft p-6 sm:p-8">
+          <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+              <span>Scope & Resource Estimator</span>
+            </h2>
+            <span class="text-xs text-primary font-semibold bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">Live Estimator</span>
+          </div>
+
+          <!-- Attendee Slider -->
+          <div class="mt-6">
+            <div class="flex justify-between items-center mb-2">
+              <label class="text-xs text-slate-600 font-semibold">Expected Participants:</label>
+              <span id="attendee-count-display" class="text-lg font-bold text-primary">500 Participants</span>
+            </div>
+            <input id="attendee-range" type="range" min="100" max="3000" step="50" value="500" class="w-full accent-primary cursor-pointer h-2 bg-slate-200 rounded-lg">
+            <div class="flex justify-between text-xs text-slate-400 mt-1">
+              <span>100</span>
+              <span>1,000</span>
+              <span>2,000</span>
+              <span>3,000+</span>
+            </div>
+          </div>
+
+          <!-- Module Checkboxes -->
+          <div class="mt-6 pt-6 border-t border-slate-200">
+            <label class="text-xs text-slate-600 font-semibold block mb-3">Select Event Modules:</label>
+            <div class="space-y-3 text-sm">
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" checked class="calc-module mt-1 w-4 h-4 accent-primary rounded">
+                <span class="text-slate-700">Pre-Event Custom Registration & Team Formation</span>
+              </label>
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" checked class="calc-module mt-1 w-4 h-4 accent-primary rounded">
+                <span class="text-slate-700">On-Site QR Attendance Desk & Fast Scanner</span>
+              </label>
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" checked class="calc-module mt-1 w-4 h-4 accent-primary rounded">
+                <span class="text-slate-700">Synchronized Problem Statement Release Portal</span>
+              </label>
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" class="calc-module mt-1 w-4 h-4 accent-primary rounded">
+                <span class="text-slate-700">Multi-Language Coding Competition / Exam Engine</span>
+              </label>
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" checked class="calc-module mt-1 w-4 h-4 accent-primary rounded">
+                <span class="text-slate-700">Deliverable Submissions, Judging & Product Incubation</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Dynamic Resource Summary Box -->
+          <div class="mt-6 p-4 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2">
+            <div class="text-xs text-slate-500 font-semibold">Operational Projection:</div>
+            <div class="flex justify-between text-xs">
+              <span class="text-slate-700">Estimated Check-in Time:</span>
+              <span id="est-checkin-speed" class="text-primary font-bold">~28 mins for 100% check-in</span>
+            </div>
+            <div class="flex justify-between text-xs">
+              <span class="text-slate-700">Dedicated Technical Lead:</span>
+              <span id="est-staff-count" class="text-slate-900 font-semibold">2 Dedicated Ops Specialists</span>
+            </div>
+            <div class="flex justify-between text-xs">
+              <span class="text-slate-700">Active Scope:</span>
+              <span id="est-modules-count" class="text-primary font-semibold">4 Modules Selected</span>
+            </div>
+          </div>
+
+          <!-- Direct Channels Box -->
+          <div class="mt-6 pt-6 border-t border-slate-200 space-y-3">
+            <div class="text-xs text-slate-500 font-semibold">Prefer Direct Communication?</div>
+            <a href="https://wa.me/919840012345?text=Hello%20HackPro%20Team,%20I%20am%20planning%20a%20hackathon%20and%20need%20details." target="_blank" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs flex items-center justify-center gap-2 transition shadow-sm">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.54 1.771.815 2.79.815 3.182 0 5.768-2.586 5.768-5.766 0-3.18-2.586-5.766-5.767-5.766zm9.969 5.766c0 5.503-4.471 9.974-9.969 9.974-1.748 0-3.385-.45-4.819-1.238l-7.212 1.888 1.921-7.018c-.89-1.488-1.408-3.232-1.408-5.097 0-5.503 4.471-9.974 9.969-9.974 5.497 0 9.969 4.471 9.969 9.974z"/></svg>
+              <span>Instant Chat on WhatsApp (+91 98400 12345)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT: EVENT INTAKE FORM -->
+        <div class="lg:col-span-7 card-soft p-6 sm:p-10">
+          <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-6">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900">Event Architecture Request</h2>
+              <p class="text-xs text-slate-500 mt-1">Receive a formal operational proposal and SLA contract within 2 hours.</p>
+            </div>
+            <span class="text-xs text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full font-semibold border border-emerald-200">
+              2-Hr SLA Guarantee
+            </span>
+          </div>
+
+          <form id="event-inquiry-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-slate-700 font-semibold mb-1">Your Full Name *</label>
+                <input type="text" required placeholder="e.g. Prof. Sundar / Aditi Rao" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-primary focus:outline-none text-slate-900 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs text-slate-700 font-semibold mb-1">Institution / Company *</label>
+                <input type="text" required placeholder="e.g. SRM University / TechCorp Labs" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-primary focus:outline-none text-slate-900 text-sm">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-slate-700 font-semibold mb-1">Official Email Address *</label>
+                <input type="email" required placeholder="name@college.edu / name@company.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-primary focus:outline-none text-slate-900 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs text-slate-700 font-semibold mb-1">Phone / WhatsApp Number *</label>
+                <input type="tel" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-primary focus:outline-none text-slate-900 text-sm">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-slate-700 font-semibold mb-1">Primary Event Type *</label>
+                <select class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-primary focus:outline-none text-slate-900 text-sm">
+                  <option>On-Campus Collegiate Hackathon (24h/36h)</option>
+                  <option>Corporate Innovation & Hack Day</option>
+                  <option>University Semester Coding Practical Exam</option>
+                  <option>Preliminary Knockout Coding Challenge</option>
+                  <option>Virtual / Hybrid Pan-India Hackathon</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-slate-700 font-semibold mb-1">Target Event Date</label>
+                <input type="text" placeholder="e.g. Next Month / Oct 2026" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-primary focus:outline-none text-slate-900 text-sm">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs text-slate-700 font-semibold mb-1">Specific Requirements or Pain Points</label>
+              <textarea rows="3" placeholder="Tell us about specific needs (e.g. need offline QR scanners for 800 students, need custom problem statement track for AI, or need incubator funding connections)..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-primary focus:outline-none text-slate-900 text-sm"></textarea>
+            </div>
+
+            <div class="pt-2">
+              <button type="submit" class="w-full py-3.5 rounded-xl font-medium bg-primary hover:bg-primary-dark text-white shadow-md transition text-base flex items-center justify-center gap-2">
+                <span>Submit Event Plan for Immediate Review</span>
+                <svg class="w-4 h-4 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </button>
+            </div>
+
+            <p class="text-xs text-slate-500 text-center mt-2">
+              🔒 Your contact information is never shared with third parties. Used strictly for event scoping and blueprint delivery.
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIRMATION MODAL -->
+  <div id="form-success-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 hidden backdrop-blur-sm">
+    <div class="bg-white max-w-md w-full p-8 rounded-2xl border border-slate-200 shadow-2xl text-center">
+      <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 font-bold text-xl">
+        ✓
+      </div>
+      <h3 class="text-2xl font-bold text-slate-900">Event Plan Received</h3>
+      <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+        Thank you for trusting HackPro. Our operations engineering lead has been notified. You will receive an initial feasibility review and calendar invite within <strong>2 hours</strong>.
+      </p>
+      <div class="mt-6">
+        <button id="close-modal-btn" class="w-full py-3 rounded-xl bg-primary hover:bg-primary-dark text-white font-medium text-sm shadow-sm">
+          Return to Platform
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-10 text-sm text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center">
+      <div class="text-slate-900 font-bold text-xl">HACK<span class="text-primary">PRO</span></div>
+      <div class="mt-4 sm:mt-0 text-xs text-slate-500">&copy; 2026 HACKPRO Technologies. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

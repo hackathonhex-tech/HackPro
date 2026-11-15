@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Mission & Engineering Team | HACKPRO</title>
+  <meta name="description" content="Meet the engineering team behind HackPro: veterans in high-concurrency systems, competitive programming, and hackathon logistics.">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              DEFAULT: '#2563EB',
+              light: '#3B82F6',
+              dark: '#1D4ED8',
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+            },
+            secondary: {
+              DEFAULT: '#CCFF00',
+              dark: '#84CC16',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body class="bg-slate-50 text-slate-700 selection:bg-secondary selection:text-slate-900">
+
+  <!-- NAVIGATION HEADER -->
+  <nav class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-md">
+            <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-2xl font-bold tracking-tight text-slate-900">HACK<span class="text-primary">PRO</span></span>
+            <span class="hidden sm:block text-[11px] font-normal text-slate-500">Platform & Operations Engine</span>
+          </div>
+        </a>
+
+        <div class="hidden lg:flex items-center space-x-8 text-sm font-medium">
+          <a href="index.html" class="text-slate-600 hover:text-primary transition">Home</a>
+          <a href="hackathon.html" class="text-slate-600 hover:text-primary transition">Hackathon Suite</a>
+          <a href="coding-exams.html" class="text-slate-600 hover:text-primary transition">Coding & Exams</a>
+          <a href="product-incubation.html" class="text-slate-600 hover:text-primary transition flex items-center gap-2">
+            Deliverables to Products
+            <span class="text-[11px] font-medium bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200">Incubation</span>
+          </a>
+          <a href="how-it-works.html" class="text-slate-600 hover:text-primary transition">Workflow</a>
+          <a href="about.html" class="text-primary border-b-2 border-primary pb-1">About Us</a>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-3">
+          <a href="contact.html" class="btn-primary-formal">
+            Book Event Demo
+          </a>
+        </div>
+
+        <div class="lg:hidden">
+          <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Home</a>
+      <a href="hackathon.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Hackathon Suite</a>
+      <a href="coding-exams.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Coding & Exams</a>
+      <a href="product-incubation.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Deliverables to Products</a>
+      <a href="how-it-works.html" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Workflow & Tech</a>
+      <a href="about.html" class="block px-3 py-2 rounded-md text-base font-medium text-primary bg-blue-50">About Us</a>
+      <div class="pt-2">
+        <a href="contact.html" class="block w-full text-center px-4 py-2.5 rounded-lg text-sm font-semibold bg-primary text-white">
+          Book Event Demo
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="py-16 lg:py-24 relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl">
+        <div class="badge-soft mb-6">
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+          <span>Engineering Culture & Mission</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
+          We Built the Platform We <span class="text-primary font-extrabold">Wished Existed.</span>
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+          As former competitive programmers, hackathon organizers, and systems engineers, we spent years watching brilliant technical events ruined by server crashes, check-in gate queues, leaked problem statements, and projects that got abandoned after the weekend.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS OF OUR TECH -->
+  <section class="py-20 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="card-soft p-8">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-primary font-bold text-base mb-6 border border-blue-100">
+            01
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Zero Tolerance for Downtime</h3>
+          <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+            During a hackathon or exam, a 5-minute outage creates panic. Our architecture is built with distributed auto-scaling and local offline resilience: attendance scanning never stops, even during total internet blackouts.
+          </p>
+        </div>
+
+        <div class="card-soft p-8">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-primary font-bold text-base mb-6 border border-blue-100">
+            02
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Absolute Academic Integrity</h3>
+          <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+            From abstract syntax tree (AST) code plagiarism analysis to randomized hidden test suites and blind judging dashboards, our system ensures the true best engineers win.
+          </p>
+        </div>
+
+        <div class="card-soft p-8 border-2 border-primary/30 bg-blue-50/40">
+          <div class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center font-bold text-base mb-6 shadow-sm">
+            03
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Real-World Product Impact</h3>
+          <p class="text-slate-700 text-sm mt-3 leading-relaxed">
+            We don't abandon participants after prizes are handed out. Our post-hackathon incubation pipeline actively helps institutions turn weekend student code into live, funded startups.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <section class="py-16 bg-blue-700 text-white text-center">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-white">Partner with HackPro for Your Next Event</h2>
+      <p class="text-blue-100 mt-2 text-base">We assist collegiate technical clubs, university administrations, and corporate engineering leaders.</p>
+      <div class="mt-8 flex justify-center gap-4">
+        <a href="contact.html" class="btn-accent-lime">
+          Contact Our Engineering Desk
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-10 text-sm text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center">
+      <div class="text-slate-900 font-bold text-xl">HACK<span class="text-primary">PRO</span></div>
+      <div class="mt-4 sm:mt-0 text-xs text-slate-500">&copy; 2026 HACKPRO Technologies. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
