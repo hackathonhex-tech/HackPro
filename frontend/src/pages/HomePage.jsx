@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Play, CheckCircle, CheckCircle2, QrCode, Terminal, Sparkles, Layers, Code2, ShieldCheck, Cpu } from 'lucide-react';
+import { ArrowRight, Play, ExternalLink, CheckCircle, CheckCircle2, QrCode, Terminal, Sparkles, Layers, Code2, ShieldCheck, Cpu } from 'lucide-react';
 import Badge from '../components/atoms/Badge';
 import Button from '../components/atoms/Button';
 import StatCard from '../components/molecules/StatCard';
@@ -59,12 +59,17 @@ export default function HomePage() {
                     <ArrowRight className="w-4 h-4 ml-1.5 text-secondary" />
                   </Button>
                 </Link>
-                <Link to="/how-it-works" className="w-full sm:w-auto">
+                <a
+                  href="https://app.hackpro.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto"
+                >
                   <Button variant="secondary" size="md" className="w-full sm:w-auto font-semibold">
-                    <Play className="w-3.5 h-3.5 text-primary mr-1.5 fill-primary" />
-                    <span>See Architecture</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-primary mr-1.5" />
+                    <span>See App</span>
                   </Button>
-                </Link>
+                </a>
               </div>
             </div>
 
