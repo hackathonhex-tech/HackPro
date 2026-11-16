@@ -23,9 +23,9 @@ export default function HomePage() {
                 <span>Unified Hackathon & Examination Infrastructure</span>
               </div>
 
-              {/* High-Impact Headline with Shimmer Motion */}
+              {/* High-Impact Headline with Shimmer Motion & Brand Keyword */}
               <h1 className="hero-animate-2 text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-slate-900 leading-[1.14]">
-                Run Flawless Hackathons.
+                <span className="sr-only">HackPro - </span>Run Flawless Hackathons.
                 <br className="hidden sm:inline" />
                 Conduct <span className="shimmer-text font-extrabold">Coding Exams.</span>
               </h1>

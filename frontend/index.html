@@ -2,12 +2,116 @@
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <!-- Primary Meta Tags -->
+    <title>HackPro | Unified Hackathon & Coding Examination Infrastructure</title>
+    <meta name="title" content="HackPro | Unified Hackathon & Coding Examination Infrastructure" />
+    <meta
+      name="description"
+      content="HackPro is the unified platform to host and scale hackathons and coding exams with sub-second QR check-ins, 40+ language sandboxes, live scoring, and zero downtime."
+    />
+    <meta
+      name="keywords"
+      content="HackPro, hackpro, hackpro.in, hackathon platform, coding exam software, hackathon management, student hackathon, proctored coding sandbox, QR code attendance hackathon, technical assessment infrastructure"
+    />
+    <meta name="author" content="HackPro Technologies" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="https://www.hackpro.in/" />
+
+    <!-- Favicon & Mobile Web App Config -->
     <link rel="icon" type="image/png" href="/logo.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HACKPRO | Hackathon Operations & Coding Assessment Infrastructure</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="application-name" content="HackPro" />
+    <meta name="apple-mobile-web-app-title" content="HackPro" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.hackpro.in/" />
+    <meta property="og:site_name" content="HackPro" />
+    <meta property="og:title" content="HackPro | Unified Hackathon & Coding Examination Infrastructure" />
+    <meta
+      property="og:description"
+      content="Deploy sub-second QR check-ins, synchronized problem releases, 40+ language proctored sandboxes, and post-hackathon deliverable incubation with zero downtime."
+    />
+    <meta property="og:image" content="https://www.hackpro.in/logo.png" />
+    <meta property="og:image:alt" content="HackPro Platform Logo" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://www.hackpro.in/" />
+    <meta name="twitter:title" content="HackPro | Unified Hackathon & Coding Examination Infrastructure" />
+    <meta
+      name="twitter:description"
+      content="Deploy sub-second QR check-ins, synchronized problem releases, 40+ language proctored sandboxes, and post-hackathon deliverable incubation with zero downtime."
+    />
+    <meta name="twitter:image" content="https://www.hackpro.in/logo.png" />
+    <meta name="twitter:creator" content="@hackpro_in" />
+
+    <!-- Fonts Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Structured Data (JSON-LD Schema) for Google Knowledge Graph & Rich Results -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://www.hackpro.in/#website",
+          "url": "https://www.hackpro.in/",
+          "name": "HackPro",
+          "description": "Unified Hackathon and Coding Examination Platform",
+          "publisher": {
+            "@id": "https://www.hackpro.in/#organization"
+          },
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://www.hackpro.in/#organization",
+          "name": "HackPro Technologies",
+          "url": "https://www.hackpro.in/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.hackpro.in/logo.png"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+91-8189985823",
+            "contactType": "customer service",
+            "email": "sarvanan@hackpro.in",
+            "availableLanguage": ["English", "Tamil", "Hindi"]
+          },
+          "sameAs": [
+            "https://app.hackpro.in",
+            "https://github.com/hackathonhex-tech/HackPro"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://www.hackpro.in/#software",
+          "name": "HackPro",
+          "operatingSystem": "All modern web browsers",
+          "applicationCategory": "BusinessApplication, EducationalApplication",
+          "url": "https://app.hackpro.in/",
+          "description": "Enterprise cloud platform for organizing collegiate hackathons, offline QR attendance scanning, and proctored coding assessments.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      ]
+    }
+    </script>
   </head>
   <body class="bg-slate-50 text-slate-700 selection:bg-secondary selection:text-slate-900 font-sans antialiased">
     <div id="root"></div>

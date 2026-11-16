@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Host & Sitemap
+Host: https://www.hackpro.in
+Sitemap: https://www.hackpro.in/sitemap.xml
