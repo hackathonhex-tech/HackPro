@@ -54,11 +54,6 @@ export default function Footer() {
 
         <div className="pt-8 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500">
           <div>&copy; 2026 HACKPRO Technologies. All rights reserved.</div>
-          <div className="mt-4 sm:mt-0 flex space-x-6">
-            <span className="text-slate-600">Frontend: React (Atomic Design)</span>
-            <span className="text-slate-600">Backend: Next.js API (NoSQL)</span>
-            <span className="text-slate-900 font-semibold">Theme: Light & Formal</span>
-          </div>
         </div>
       </div>
     </footer>
