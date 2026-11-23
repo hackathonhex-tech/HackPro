@@ -425,7 +425,7 @@ def build_presentation():
         {
             "icon": "📞",
             "label": "DIRECT HOTLINE & WHATSAPP",
-            "val": "+91 81899 85823",
+            "val": "+91 93447 62815",
             "sub": "24/7 organizer dispatch & emergency architecture support"
         },
         {
@@ -527,7 +527,7 @@ def build_presentation():
 
     p6_links = tf6.add_paragraph()
     p6_links.alignment = PP_ALIGN.CENTER
-    p6_links.text = "🌐 hackpro.in   |   ✉️ sarvanan@hackpro.in   |   📱 +91 81899 85823"
+    p6_links.text = "🌐 hackpro.in   |   ✉️ sarvanan@hackpro.in   |   📱 +91 93447 62815"
     p6_links.font.size = Pt(14)
     p6_links.font.bold = True
     p6_links.font.color.rgb = ACCENT_CYAN
