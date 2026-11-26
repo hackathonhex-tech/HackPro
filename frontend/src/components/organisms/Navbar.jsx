@@ -284,24 +284,7 @@ export default function Navbar() {
                   </div>
                 )}
               </div>
-            ) : (
-              /* Profile Icon to Login & Sign Up */
-              <div className="flex items-center gap-2">
-                <Link
-                  to="/login"
-                  className="h-10 flex items-center gap-1.5 px-3.5 rounded-xl text-sm font-medium text-slate-700 hover:text-primary hover:bg-slate-50 transition border border-slate-200"
-                >
-                  <User className="w-4 h-4 text-primary" />
-                  <span>Login</span>
-                </Link>
-                <Link
-                  to="/signup"
-                  className="h-10 flex items-center px-4 rounded-xl text-sm font-semibold text-primary bg-primary-50 hover:bg-primary-100 transition border border-primary-200"
-                >
-                  Sign Up
-                </Link>
-              </div>
-            )}
+            ) : null}
 
             <Link to="/contact">
               <Button variant="primary" className="h-10 px-5 text-sm font-semibold shadow-md shadow-primary/20">
@@ -313,7 +296,7 @@ export default function Navbar() {
           {/* Mobile Menu Toggle Button */}
           <div className="lg:hidden flex items-center gap-2">
             <Link
-              to={isAuthenticated ? "/contact" : "/login"}
+              to="/contact"
               className="p-2 rounded-lg text-slate-600 hover:text-primary"
             >
               <User className="w-5 h-5 text-primary" />
@@ -369,7 +352,7 @@ export default function Navbar() {
           </div>
 
           <div className="pt-4 border-t border-slate-100 flex flex-col gap-2.5">
-            {isAuthenticated ? (
+            {isAuthenticated && (
               <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
                 <div className="flex items-center gap-2.5">
                   <img src={user.avatar} alt={user.name} className="w-8 h-8 rounded-full border border-primary" />
@@ -385,23 +368,6 @@ export default function Navbar() {
                 >
                   Logout
                 </button>
-              </div>
-            ) : (
-              <div className="grid grid-cols-2 gap-2">
-                <Link
-                  to="/login"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-2.5 px-3 rounded-xl text-center text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50"
-                >
-                  Login
-                </Link>
-                <Link
-                  to="/signup"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-2.5 px-3 rounded-xl text-center text-xs font-semibold bg-primary-50 text-primary border border-primary-200 hover:bg-primary-100"
-                >
-                  Sign Up
-                </Link>
               </div>
             )}
 
