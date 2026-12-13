@@ -10,6 +10,7 @@ import HowItWorksPage from './pages/HowItWorksPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import ProfilePage from './pages/ProfilePage';
+import InternshipsPage from './pages/InternshipsPage';
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/hackathon" element={<HackathonPage />} />
             <Route path="/coding-exams" element={<CodingExamsPage />} />
+            <Route path="/internships" element={<InternshipsPage />} />
             <Route path="/product-incubation" element={<ProductIncubationPage />} />
             <Route path="/how-it-works" element={<HowItWorksPage />} />
             <Route path="/about" element={<AboutPage />} />

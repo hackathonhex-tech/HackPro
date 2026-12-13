@@ -24,22 +24,24 @@ export default function Footer() {
 
           {/* Column 2 */}
           <div>
-            <h4 className="text-slate-900 font-semibold text-xs uppercase tracking-wider mb-4">Platform Modules</h4>
+            <h4 className="text-slate-900 font-semibold text-xs uppercase tracking-wider mb-4">Core Services</h4>
             <ul className="space-y-2 text-xs">
-              <li><Link to="/hackathon" className="hover:text-primary transition">End-to-End Hackathons</Link></li>
+              <li><Link to="/hackathon" className="hover:text-primary transition">Hackathon Portal</Link></li>
               <li><Link to="/coding-exams" className="hover:text-primary transition">Coding Assessment Engine</Link></li>
+              <li><Link to="/internships" className="hover:text-primary transition">Engineering Internships</Link></li>
               <li><Link to="/product-incubation" className="hover:text-primary transition">Deliverable Incubation</Link></li>
-              <li><Link to="/how-it-works" className="hover:text-primary transition">Workflow Architecture</Link></li>
             </ul>
           </div>
 
           {/* Column 3 */}
           <div>
-            <h4 className="text-slate-900 font-semibold text-xs uppercase tracking-wider mb-4">Company & Trust</h4>
+            <h4 className="text-slate-900 font-semibold text-xs uppercase tracking-wider mb-4">Company &amp; Pathways</h4>
             <ul className="space-y-2 text-xs">
+              <li><Link to="/internships?audience=candidates" className="hover:text-primary transition">Internships for Candidates</Link></li>
+              <li><Link to="/internships?audience=educators" className="hover:text-primary transition">Campus &amp; Educator Nominations</Link></li>
+              <li><Link to="/how-it-works" className="hover:text-primary transition">Workflow Architecture</Link></li>
               <li><Link to="/about" className="hover:text-primary transition">About Our Engineering</Link></li>
               <li><Link to="/contact" className="hover:text-primary transition">Book an On-Site Demo</Link></li>
-              <li><Link to="/contact" className="hover:text-primary transition">Sponsorship & College Deals</Link></li>
             </ul>
           </div>
 
