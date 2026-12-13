@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
 import { LogIn, UserPlus, Eye, EyeOff, ArrowRight } from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
 
 export default function HeroLaptopDisplay() {
   const [isRegister, setIsRegister] = useState(false);
@@ -9,23 +7,15 @@ export default function HeroLaptopDisplay() {
   const [username, setUsername] = useState('');
   const [fullName, setFullName] = useState('');
   const [password, setPassword] = useState('');
-  const [loading, setLoading] = useState(false);
-
-  const { login } = useAuth();
-  const navigate = useNavigate();
+  const [previewNotice, setPreviewNotice] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (isRegister) {
-      navigate('/signup');
-      return;
-    }
-    setLoading(true);
+    // Pure visual UI mockup only (does not authenticate or modify header state)
+    setPreviewNotice(true);
     setTimeout(() => {
-      login(username || 'Organizer');
-      setLoading(false);
-      navigate('/login');
-    }, 300);
+      setPreviewNotice(false);
+    }, 3000);
   };
 
   return (
@@ -133,21 +123,27 @@ export default function HeroLaptopDisplay() {
                   </div>
                 </div>
 
-                <div className="pt-1.5">
+                <div className="pt-1.5 space-y-2">
                   <button
                     type="submit"
-                    disabled={loading}
                     className="w-full py-3 px-4 rounded-xl font-bold bg-[#2B5BFF] hover:bg-[#2049DE] text-white text-xs shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    {loading ? (
-                      <span>Redirecting...</span>
-                    ) : (
-                      <>
-                        <span>{isRegister ? 'Create Account' : 'Sign In To Dashboard'}</span>
-                        <ArrowRight className="w-4 h-4 text-[#D3FE4F]" strokeWidth={2.5} />
-                      </>
-                    )}
+                    <span>{isRegister ? 'Create Account' : 'Sign In To Dashboard'}</span>
+                    <ArrowRight className="w-4 h-4 text-[#D3FE4F]" strokeWidth={2.5} />
                   </button>
+                  {previewNotice && (
+                    <div className="text-[11px] text-center font-semibold text-primary bg-blue-50 border border-blue-100 rounded-lg py-1.5 px-2">
+                      UI Preview Only — Live Ops Portal runs at{' '}
+                      <a
+                        href="https://app.hackpro.in/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline"
+                      >
+                        app.hackpro.in
+                      </a>
+                    </div>
+                  )}
                 </div>
 
                 <div className="pt-2.5 text-center border-t border-slate-100 flex items-center justify-between text-xs">

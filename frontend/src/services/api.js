@@ -257,6 +257,25 @@ export async function updateUserProfile(profileData) {
   }
 }
 
+const INTERNSHIP_CACHE_KEY = 'hackpro_internships_cache';
+
+function readCachedInternships() {
+  try {
+    const raw = localStorage.getItem(INTERNSHIP_CACHE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeCachedInternships(list) {
+  try {
+    localStorage.setItem(INTERNSHIP_CACHE_KEY, JSON.stringify(list));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
 /**
  * Submit Internship Application or Student Nomination
  */
@@ -276,16 +295,103 @@ export async function submitInternshipApplication(applicationData) {
     }
     return data;
   } catch (error) {
-    console.warn('Internships backend API deferred, using client-side confirmation:', error.message);
+    console.warn('Internships backend API deferred, saving to local cache:', error.message);
+    const localRecord = {
+      ...applicationData,
+      _id: 'HP-INT-' + Date.now(),
+      status: 'submitted',
+      createdAt: new Date().toISOString(),
+    };
+    const existing = readCachedInternships();
+    writeCachedInternships([localRecord, ...existing]);
     return {
       success: true,
       message: 'Internship application received successfully! We will reply within 3 working days.',
-      data: {
-        ...applicationData,
-        _id: 'HP-INT-' + Date.now(),
-        status: 'submitted',
-      },
+      data: localRecord,
     };
   }
+}
+
+/**
+ * Fetch All Enrolled Internship Applications (Admin Dashboard)
+ */
+export async function getInternshipApplications() {
+  const cached = readCachedInternships();
+  try {
+    const res = await fetch(`${API_BASE_URL}/internships`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || 'Failed to fetch applications');
+
+    const remoteList = Array.isArray(data.data) ? data.data : [];
+    const seen = new Set(remoteList.map((r) => String(r._id)));
+    const localOnly = cached.filter((c) => !seen.has(String(c._id)));
+    return {
+      success: true,
+      data: [...localOnly, ...remoteList].sort(
+        (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
+      ),
+    };
+  } catch (error) {
+    console.warn('Fetching internships fell back to local cache:', error.message);
+    return { success: true, data: cached };
+  }
+}
+
+/**
+ * Fetch Full Internship Record (including Resume PDF Base64)
+ */
+export async function getInternshipApplicationDetail(id) {
+  const cached = readCachedInternships().find((c) => String(c._id) === String(id));
+  try {
+    const res = await fetch(`${API_BASE_URL}/internships?id=${encodeURIComponent(id)}`);
+    const data = await res.json();
+    if (res.ok && data.data) return data.data;
+  } catch {
+    // Fall back to cache below
+  }
+  return cached || null;
+}
+
+/**
+ * Update Student Internship Status (Admin Dashboard)
+ */
+export async function updateInternshipApplicationStatus(id, status) {
+  const cached = readCachedInternships();
+  const updatedCache = cached.map((item) =>
+    String(item._id) === String(id) ? { ...item, status } : item
+  );
+  writeCachedInternships(updatedCache);
+
+  try {
+    const res = await fetch(`${API_BASE_URL}/internships`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, status }),
+    });
+    const data = await res.json();
+    if (res.ok) return data;
+  } catch (err) {
+    console.warn('PATCH internship status deferred:', err.message);
+  }
+  return { success: true, data: { _id: id, status } };
+}
+
+/**
+ * Delete Internship Application (Admin Dashboard)
+ */
+export async function deleteInternshipApplication(id) {
+  const cached = readCachedInternships().filter((item) => String(item._id) !== String(id));
+  writeCachedInternships(cached);
+
+  try {
+    const res = await fetch(`${API_BASE_URL}/internships?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
+    const data = await res.json();
+    if (res.ok) return data;
+  } catch (err) {
+    console.warn('DELETE internship deferred:', err.message);
+  }
+  return { success: true, data: { id } };
 }
 

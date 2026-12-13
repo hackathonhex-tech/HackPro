@@ -4,8 +4,8 @@ const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem('hackpro_user');
-    return saved ? JSON.parse(saved) : null;
+    localStorage.removeItem('hackpro_user');
+    return null;
   });
 
   useEffect(() => {
