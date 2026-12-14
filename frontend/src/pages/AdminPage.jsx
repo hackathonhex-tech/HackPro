@@ -23,7 +23,6 @@ import {
   Github,
   Linkedin,
   Code2,
-  ShieldCheck,
   Lock,
   EyeOff,
   LogOut,
@@ -311,8 +310,12 @@ export default function AdminPage() {
     return (
       <div className="min-h-[82vh] bg-slate-50 flex items-center justify-center px-4 py-16">
         <div className="bg-white rounded-3xl border border-slate-200 shadow-lg max-w-md w-full p-8 sm:p-10">
-          <div className="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-200 text-primary flex items-center justify-center mx-auto mb-5">
-            <ShieldCheck className="w-7 h-7" />
+          <div className="w-16 h-16 rounded-2xl bg-blue-50/70 border border-blue-200/80 flex items-center justify-center mx-auto mb-5 p-2.5 shadow-xs">
+            <img
+              src="/logo.png"
+              alt="HACKPRO Logo"
+              className="w-full h-full object-contain"
+            />
           </div>
 
           <div className="text-center mb-7">
