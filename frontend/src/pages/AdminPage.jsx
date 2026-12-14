@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import * as XLSX from 'xlsx';
 import {
   Users,
   GraduationCap,
@@ -8,6 +9,7 @@ import {
   Search,
   RefreshCw,
   Download,
+  FileSpreadsheet,
   ExternalLink,
   FileText,
   Mail,
@@ -155,8 +157,7 @@ export default function AdminPage() {
     }
   };
 
-  const handleExportCsv = () => {
-    if (!filteredApplications.length) return;
+  const buildExportRows = () => {
     const headers = [
       'Reference ID',
       'Type',
@@ -187,11 +188,6 @@ export default function AdminPage() {
       'Status',
       'Submitted At',
     ];
-
-    const escapeCell = (val) => {
-      const s = String(val ?? '').replace(/"/g, '""');
-      return `"${s}"`;
-    };
 
     const rows = filteredApplications.map((a) => [
       a._id,
@@ -224,7 +220,41 @@ export default function AdminPage() {
       a.createdAt ? new Date(a.createdAt).toLocaleString() : '',
     ]);
 
-    const csvContent = [headers.map(escapeCell).join(','), ...rows.map((r) => r.map(escapeCell).join(','))].join('\n');
+    return { headers, rows };
+  };
+
+  const handleExportExcel = () => {
+    if (!filteredApplications.length) return;
+    const { headers, rows } = buildExportRows();
+    const worksheet = XLSX.utils.aoa_to_sheet([headers, ...rows]);
+    worksheet['!cols'] = headers.map((h, colIdx) => {
+      const maxLen = Math.max(
+        h.length,
+        ...rows.map((r) => String(r[colIdx] ?? '').slice(0, 50).length)
+      );
+      return { wch: Math.min(Math.max(maxLen + 3, 12), 45) };
+    });
+
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Enrolled Students');
+    XLSX.writeFile(
+      workbook,
+      `hackpro_enrolled_students_${new Date().toISOString().slice(0, 10)}.xlsx`
+    );
+  };
+
+  const handleExportCsv = () => {
+    if (!filteredApplications.length) return;
+    const { headers, rows } = buildExportRows();
+    const escapeCell = (val) => {
+      const s = String(val ?? '').replace(/"/g, '""');
+      return `"${s}"`;
+    };
+
+    const csvContent = [
+      headers.map(escapeCell).join(','),
+      ...rows.map((r) => r.map(escapeCell).join(',')),
+    ].join('\n');
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -264,12 +294,22 @@ export default function AdminPage() {
 
             <button
               type="button"
+              onClick={handleExportExcel}
+              disabled={!filteredApplications.length}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition shadow-sm disabled:opacity-50 cursor-pointer"
+            >
+              <FileSpreadsheet className="w-3.5 h-3.5" />
+              <span>Export Excel (.xlsx)</span>
+            </button>
+
+            <button
+              type="button"
               onClick={handleExportCsv}
               disabled={!filteredApplications.length}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-emerald-400 hover:text-emerald-700 transition shadow-xs disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:text-slate-900 transition shadow-xs disabled:opacity-50 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Export CSV</span>
+              <span>CSV</span>
             </button>
 
             <Link
