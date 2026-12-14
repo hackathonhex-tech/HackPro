@@ -312,14 +312,70 @@ export async function submitInternshipApplication(applicationData) {
   }
 }
 
+const ADMIN_SESSION_KEY = 'hackpro_admin_session';
+
+export function getAdminSession() {
+  try {
+    const raw = sessionStorage.getItem(ADMIN_SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed?.token || (parsed.expiresAt && Date.now() > parsed.expiresAt)) {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+export function clearAdminSession() {
+  try {
+    sessionStorage.removeItem(ADMIN_SESSION_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export async function loginAdmin(email, password) {
+  const res = await fetch(`${API_BASE_URL}/admin/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password }),
+  });
+
+  const data = await res.json();
+  if (!res.ok || !data?.success) {
+    throw new Error(data?.message || 'Invalid admin email or password.');
+  }
+
+  const session = data.data;
+  sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(session));
+  return session;
+}
+
+function getAdminHeaders(extra = {}) {
+  const session = getAdminSession();
+  return {
+    ...extra,
+    ...(session?.token ? { Authorization: `Bearer ${session.token}` } : {}),
+  };
+}
+
 /**
  * Fetch All Enrolled Internship Applications (Admin Dashboard)
  */
 export async function getInternshipApplications() {
   const cached = readCachedInternships();
   try {
-    const res = await fetch(`${API_BASE_URL}/internships`);
+    const res = await fetch(`${API_BASE_URL}/internships`, {
+      headers: getAdminHeaders(),
+    });
     const data = await res.json();
+    if (res.status === 401) {
+      clearAdminSession();
+      throw new Error(data.message || 'Unauthorized: Please sign in as admin.');
+    }
     if (!res.ok) throw new Error(data.message || 'Failed to fetch applications');
 
     const remoteList = Array.isArray(data.data) ? data.data : [];
@@ -332,6 +388,9 @@ export async function getInternshipApplications() {
       ),
     };
   } catch (error) {
+    if (String(error.message).toLowerCase().includes('unauthorized')) {
+      throw error;
+    }
     console.warn('Fetching internships fell back to local cache:', error.message);
     return { success: true, data: cached };
   }
@@ -343,11 +402,17 @@ export async function getInternshipApplications() {
 export async function getInternshipApplicationDetail(id) {
   const cached = readCachedInternships().find((c) => String(c._id) === String(id));
   try {
-    const res = await fetch(`${API_BASE_URL}/internships?id=${encodeURIComponent(id)}`);
+    const res = await fetch(`${API_BASE_URL}/internships?id=${encodeURIComponent(id)}`, {
+      headers: getAdminHeaders(),
+    });
+    if (res.status === 401) {
+      clearAdminSession();
+      throw new Error('Unauthorized');
+    }
     const data = await res.json();
     if (res.ok && data.data) return data.data;
-  } catch {
-    // Fall back to cache below
+  } catch (err) {
+    if (err.message === 'Unauthorized') throw err;
   }
   return cached || null;
 }
@@ -365,12 +430,17 @@ export async function updateInternshipApplicationStatus(id, status) {
   try {
     const res = await fetch(`${API_BASE_URL}/internships`, {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
+      headers: getAdminHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({ id, status }),
     });
+    if (res.status === 401) {
+      clearAdminSession();
+      throw new Error('Unauthorized');
+    }
     const data = await res.json();
     if (res.ok) return data;
   } catch (err) {
+    if (err.message === 'Unauthorized') throw err;
     console.warn('PATCH internship status deferred:', err.message);
   }
   return { success: true, data: { _id: id, status } };
@@ -386,10 +456,16 @@ export async function deleteInternshipApplication(id) {
   try {
     const res = await fetch(`${API_BASE_URL}/internships?id=${encodeURIComponent(id)}`, {
       method: 'DELETE',
+      headers: getAdminHeaders(),
     });
+    if (res.status === 401) {
+      clearAdminSession();
+      throw new Error('Unauthorized');
+    }
     const data = await res.json();
     if (res.ok) return data;
   } catch (err) {
+    if (err.message === 'Unauthorized') throw err;
     console.warn('DELETE internship deferred:', err.message);
   }
   return { success: true, data: { id } };

@@ -2,6 +2,7 @@ import { successResponse, errorResponse } from '@/lib/apiResponse';
 import dbConnect from '@/lib/dbConnect';
 import InternshipApplication from '@/models/InternshipApplication';
 import { sendInternshipConfirmationEmail } from '@/lib/brevoService';
+import { verifyAdminRequest } from '@/lib/adminAuth';
 
 // Persistent global in-memory fallback store for local dev when Atlas IP isn't whitelisted
 if (!global.__hackproInternships) {
@@ -10,6 +11,9 @@ if (!global.__hackproInternships) {
 
 export async function GET(req) {
   try {
+    if (!verifyAdminRequest(req)) {
+      return errorResponse('Unauthorized: Admin login required to view enrolled students.', 401);
+    }
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
 
@@ -147,6 +151,9 @@ export async function POST(req) {
 
 export async function PATCH(req) {
   try {
+    if (!verifyAdminRequest(req)) {
+      return errorResponse('Unauthorized: Admin login required.', 401);
+    }
     const { id, status } = await req.json();
     const allowedStatuses = ['submitted', 'shortlisted', 'challenge_sent', 'interviewing', 'selected'];
 
@@ -189,6 +196,9 @@ export async function PATCH(req) {
 
 export async function DELETE(req) {
   try {
+    if (!verifyAdminRequest(req)) {
+      return errorResponse('Unauthorized: Admin login required.', 401);
+    }
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
     if (!id) {
