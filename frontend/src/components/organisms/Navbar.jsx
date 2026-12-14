@@ -1,38 +1,164 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Menu, X, User, LogOut, ChevronDown, Sparkles, Layers, Terminal, Rocket, QrCode, ArrowRight, GraduationCap, Building2, Briefcase } from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
+import { Link, useLocation } from 'react-router-dom';
+import {
+  Menu,
+  X,
+  ChevronDown,
+  ChevronRight,
+  Sparkles,
+  Layers,
+  Terminal,
+  Rocket,
+  QrCode,
+  ArrowRight,
+  GraduationCap,
+  Building2,
+  Briefcase,
+  ShieldCheck,
+  Cpu,
+  Award,
+} from 'lucide-react';
 import BrandLogo from '../atoms/BrandLogo';
 import NavItem from '../molecules/NavItem';
 import Button from '../atoms/Button';
 
-function formatDisplayName(name) {
-  if (!name) return 'Host Organizer';
-  const clean = name.replace(/\d+$/, '').replace(/[._]/g, ' ').trim();
-  return clean
-    .split(' ')
-    .filter(Boolean)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
-    .join(' ') || name;
-}
+const SERVICE_PILLARS = [
+  {
+    id: 'hackathon',
+    title: 'Hackathon Portal',
+    subtitle: 'Events, QR check-ins & judging',
+    icon: Layers,
+    to: '/hackathon',
+    panelTitle: 'Hackathon Operations Portal',
+    panelLinkLabel: 'Open Portal Overview',
+    panelFooterText: 'Built for 100 to 10,000+ concurrent builders',
+    panelItems: [
+      {
+        title: 'Sub-Second QR Check-In Desk',
+        desc: '1.2s average scan verification with offline resilience and instant kit authorization.',
+        icon: QrCode,
+        to: '/hackathon',
+      },
+      {
+        title: 'Team Formation & Track Routing',
+        desc: 'Automated team size rules, institutional email checks, and mentor slot allocation.',
+        icon: Layers,
+        to: '/hackathon',
+      },
+      {
+        title: 'Live Jury & Deliverable Reviews',
+        desc: 'Synchronized problem unlocks, transparent rubrics, and real-time scoreboards.',
+        icon: Award,
+        to: '/how-it-works',
+      },
+    ],
+  },
+  {
+    id: 'coding',
+    title: 'Coding Assessment',
+    subtitle: '40+ language proctored sandbox',
+    icon: Terminal,
+    to: '/coding-exams',
+    panelTitle: 'Coding & Examination Engine',
+    panelLinkLabel: 'Explore Exam Sandbox',
+    panelFooterText: 'Zero-downtime semester exams & hiring drives',
+    panelItems: [
+      {
+        title: '40+ Language Isolated Compiler',
+        desc: 'Python, Java, C++, and JS execution containers with strict CPU and memory limits.',
+        icon: Cpu,
+        to: '/coding-exams',
+      },
+      {
+        title: 'Automated Hidden Test Suites',
+        desc: 'Instant grading across base, boundary, and stress-scale test cases in milliseconds.',
+        icon: Terminal,
+        to: '/coding-exams',
+      },
+      {
+        title: 'Proctoring & AST Plagiarism Shield',
+        desc: 'Structural code similarity detection and exam integrity telemetry for universities.',
+        icon: ShieldCheck,
+        to: '/coding-exams',
+      },
+    ],
+  },
+  {
+    id: 'internships',
+    title: 'Internships',
+    subtitle: 'Candidates, educators & corporates',
+    icon: GraduationCap,
+    to: '/internships',
+    panelTitle: 'HackPro Engineering Internships',
+    panelLinkLabel: 'Explore Full Program',
+    panelFooterText: '2026–27 cohorts open • 4–12 week live sprints',
+    panelItems: [
+      {
+        title: 'For Candidates',
+        desc: 'Students & graduates applying directly for live engineering sprints & certificates.',
+        icon: GraduationCap,
+        to: '/internships?audience=candidates',
+      },
+      {
+        title: 'For Educators',
+        desc: 'Universities & placement cells nominating cohorts with tracked readiness metrics.',
+        icon: Building2,
+        to: '/internships?audience=educators',
+      },
+      {
+        title: 'For Corporates',
+        desc: 'Hiring partners scouting pre-vetted intern talent from sandboxes and hackathons.',
+        icon: Briefcase,
+        to: '/internships?audience=corporates',
+      },
+    ],
+  },
+];
+
+const FEATURE_ITEMS = [
+  {
+    title: 'Hackathon Operations Suite',
+    desc: 'Custom registrations, sub-second QR entry desks, and synchronized problem drops.',
+    icon: Layers,
+    to: '/hackathon',
+    tag: 'Core Ops',
+  },
+  {
+    title: 'Coding & Examination Engine',
+    desc: 'Isolated 40+ language sandboxes with hidden test grading and proctoring.',
+    icon: Terminal,
+    to: '/coding-exams',
+    tag: 'Sandbox',
+  },
+  {
+    title: 'Deliverables to Products',
+    desc: 'Post-hackathon code audits, IP licensing handshakes, and accelerator launches.',
+    icon: Rocket,
+    to: '/product-incubation',
+    tag: 'Incubation',
+  },
+  {
+    title: 'Engineering Internships',
+    desc: 'Structured 4–12 week guided cohorts bridging campus talent to production code.',
+    icon: GraduationCap,
+    to: '/internships',
+    tag: 'Careers',
+  },
+];
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [mobileFeaturesOpen, setMobileFeaturesOpen] = useState(false);
-  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
-  const [internshipsSubOpen, setInternshipsSubOpen] = useState(false);
+  const [activeServiceId, setActiveServiceId] = useState('internships');
   const [featuresDropdownOpen, setFeaturesDropdownOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  const { user, isAuthenticated, logout } = useAuth();
-  const navigate = useNavigate();
   const location = useLocation();
 
   const servicesRef = useRef(null);
   const featuresRef = useRef(null);
-  const profileRef = useRef(null);
   const servicesCloseTimer = useRef(null);
   const featuresCloseTimer = useRef(null);
 
@@ -53,7 +179,6 @@ export default function Navbar() {
     if (servicesCloseTimer.current) clearTimeout(servicesCloseTimer.current);
     servicesCloseTimer.current = setTimeout(() => {
       setServicesDropdownOpen(false);
-      setInternshipsSubOpen(false);
     }, 180);
   };
 
@@ -67,7 +192,6 @@ export default function Navbar() {
       servicesCloseTimer.current = null;
     }
     setServicesDropdownOpen(false);
-    setInternshipsSubOpen(false);
     setFeaturesDropdownOpen(true);
   };
 
@@ -85,7 +209,6 @@ export default function Navbar() {
     };
   }, []);
 
-  // Track window scroll for dynamic top navbar logo and compact state
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
@@ -95,142 +218,52 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close dropdowns on route change
   useEffect(() => {
     setServicesDropdownOpen(false);
-    setInternshipsSubOpen(false);
     setFeaturesDropdownOpen(false);
-    setProfileDropdownOpen(false);
     setMobileMenuOpen(false);
   }, [location.pathname, location.search]);
 
-  // Click outside listener
   useEffect(() => {
     function handleClickOutside(event) {
       if (servicesRef.current && !servicesRef.current.contains(event.target)) {
         setServicesDropdownOpen(false);
-        setInternshipsSubOpen(false);
       }
       if (featuresRef.current && !featuresRef.current.contains(event.target)) {
         setFeaturesDropdownOpen(false);
-      }
-      if (profileRef.current && !profileRef.current.contains(event.target)) {
-        setProfileDropdownOpen(false);
       }
     }
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleLogout = () => {
-    logout();
-    setProfileDropdownOpen(false);
-    navigate('/');
-  };
-
   const isServicesActive = ['/hackathon', '/coding-exams', '/internships'].includes(location.pathname);
   const isFeatureActive = ['/product-incubation'].includes(location.pathname);
-
-  const serviceItems = [
-    {
-      title: 'Hackathon Portal',
-      desc: 'End-to-end team registration, sub-second QR check-in & live mentor grading',
-      icon: Layers,
-      to: '/hackathon',
-      badge: 'Core Portal',
-      badgeColor: 'bg-blue-50 text-primary border-blue-200',
-    },
-    {
-      title: 'Coding Assessment',
-      desc: '40+ language proctored compiler, hidden test suites & anti-plagiarism shield',
-      icon: Terminal,
-      to: '/coding-exams',
-      badge: 'Sandbox',
-      badgeColor: 'bg-slate-100 text-slate-700 border-slate-200',
-    },
-    {
-      title: 'Internships',
-      desc: 'Mentor-led engineering sprints, campus nominations & industry hiring pipelines',
-      icon: GraduationCap,
-      to: '/internships',
-      badge: '3 Pathways',
-      badgeColor: 'bg-secondary/40 text-slate-900 border-secondary/80',
-      hasAudienceSub: true,
-    },
-  ];
-
-  const internshipAudiences = [
-    {
-      title: 'For Candidates',
-      desc: 'Students & graduates applying directly',
-      icon: GraduationCap,
-      to: '/internships?audience=candidates',
-    },
-    {
-      title: 'For Educators',
-      desc: 'Colleges & placement cell nominations',
-      icon: Building2,
-      to: '/internships?audience=educators',
-    },
-    {
-      title: 'For Corporates',
-      desc: 'Pre-vetted intern cohorts & hiring',
-      icon: Briefcase,
-      to: '/internships?audience=corporates',
-    },
-  ];
-
-  const featureItems = [
-    {
-      title: 'Hackathon Operations Suite',
-      desc: 'Custom registration, sub-second QR check-in & synchronized release',
-      icon: Layers,
-      to: '/hackathon',
-      badge: 'Core Ops',
-      badgeColor: 'bg-blue-50 text-primary border-blue-200',
-    },
-    {
-      title: 'Coding & Examination Engine',
-      desc: 'Python, Java & JS sandbox compiler, automated test suites & proctoring',
-      icon: Terminal,
-      to: '/coding-exams',
-      badge: 'Sandbox',
-      badgeColor: 'bg-slate-100 text-slate-700 border-slate-200',
-    },
-    {
-      title: 'Deliverables to Products',
-      desc: 'Post-hackathon code audits, IP licensing handshakes & accelerator launch',
-      icon: Rocket,
-      to: '/product-incubation',
-      badge: 'Incubation',
-      badgeColor: 'bg-secondary/30 text-slate-900 border-secondary/60',
-    },
-    {
-      title: 'Instant Ground Desk Scanner',
-      desc: 'Live RFID/QR badge scanning, credential checks & fast-track pass',
-      icon: QrCode,
-      to: '/hackathon',
-      badge: 'Hardware Sync',
-      badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    },
-  ];
+  const activeService =
+    SERVICE_PILLARS.find((s) => s.id === activeServiceId) || SERVICE_PILLARS[2];
 
   return (
-    <header className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-      scrolled
-        ? 'bg-white/98 backdrop-blur-xl shadow-md border-b border-slate-200/90'
-        : 'bg-white border-b border-slate-200/80 shadow-xs'
-    }`}>
+    <header
+      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+        scrolled
+          ? 'bg-white/98 backdrop-blur-xl shadow-md border-b border-slate-200/90'
+          : 'bg-white border-b border-slate-200/80 shadow-xs'
+      }`}
+    >
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-14 xl:px-16">
-        <div className={`flex items-center justify-between transition-all duration-300 ${scrolled ? 'h-16' : 'h-20'}`}>
-          {/* Brand Logo - Left (dynamically scales when scrolled) */}
+        <div
+          className={`flex items-center justify-between transition-all duration-300 ${
+            scrolled ? 'h-16' : 'h-20'
+          }`}
+        >
+          {/* Brand Logo */}
           <BrandLogo scrolled={scrolled} />
 
-          {/* Desktop Navigation Links - Centered, Clean & Perfectly Aligned */}
+          {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1.5 xl:gap-2">
             <NavItem to="/">Home</NavItem>
 
-            {/* Services Dropdown Menu (Hackathon Portal, Coding Assessment, Internships) */}
+            {/* SERVICES SPLIT MEGA-MENU */}
             <div
               ref={servicesRef}
               className="relative flex items-center"
@@ -242,7 +275,6 @@ export default function Navbar() {
                 onClick={() => {
                   if (servicesDropdownOpen) {
                     setServicesDropdownOpen(false);
-                    setInternshipsSubOpen(false);
                   } else {
                     openServicesMenu();
                   }
@@ -262,138 +294,155 @@ export default function Navbar() {
               </button>
 
               {servicesDropdownOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2.5 z-[100]">
-                  <div className="w-[560px] bg-white rounded-3xl shadow-[0_20px_50px_rgba(15,23,42,0.18),0_4px_16px_rgba(15,23,42,0.08)] border border-slate-200 p-5 relative animate-in fade-in slide-in-from-top-2 duration-150">
-                    <div className="w-3 h-3 bg-white border-t border-l border-slate-200 rotate-45 absolute -top-1.5 left-1/2 -translate-x-1/2" />
+                <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 z-[100]">
+                  <div className="w-[740px] bg-white rounded-3xl shadow-[0_24px_60px_-12px_rgba(15,23,42,0.18),0_4px_16px_-2px_rgba(15,23,42,0.06)] border border-slate-200/90 overflow-hidden relative animate-in fade-in slide-in-from-top-2 duration-150">
+                    {/* Top Pointer Notch */}
+                    <div className="w-3 h-3 bg-white border-t border-l border-slate-200 rotate-45 absolute -top-1.5 left-1/2 -translate-x-1/2 z-10" />
 
-                  <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-primary" />
-                      <span className="text-[11px] font-bold text-slate-500 tracking-wider uppercase">
-                        HACKPRO CORE SERVICES
-                      </span>
-                    </div>
-                    <span className="text-[10px] font-bold bg-blue-50 text-primary border border-blue-200 px-2.5 py-0.5 rounded-full">
-                      3 Core Pillars
-                    </span>
-                  </div>
+                    <div className="grid grid-cols-12">
+                      {/* Left Column: 3 Core Service Pillars */}
+                      <div className="col-span-5 bg-slate-50/80 border-r border-slate-200/70 p-4 flex flex-col justify-between">
+                        <div>
+                          <div className="px-2.5 pb-2.5 mb-2 border-b border-slate-200/70 flex items-center justify-between">
+                            <span className="text-[10px] font-bold tracking-widest uppercase text-slate-400">
+                              Our Services
+                            </span>
+                            <span className="text-[10px] font-semibold text-primary">
+                              3 Pillars
+                            </span>
+                          </div>
 
-                  <div className="space-y-2.5">
-                    {serviceItems.map((svc, idx) => {
-                      const IconComponent = svc.icon;
-                      if (!svc.hasAudienceSub) {
-                        return (
-                          <Link
-                            key={idx}
-                            to={svc.to}
-                            onClick={() => setServicesDropdownOpen(false)}
-                            className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white hover:bg-slate-50 transition-all duration-200 border border-slate-100 hover:border-slate-200 group shadow-xs"
-                          >
-                            <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200/60 text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-all duration-200">
-                              <IconComponent className="w-5 h-5" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-2">
-                                <span className="text-xs font-bold text-slate-900 group-hover:text-primary transition">
-                                  {svc.title}
-                                </span>
-                                <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full border ${svc.badgeColor}`}>
-                                  {svc.badge}
-                                </span>
-                              </div>
-                              <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">{svc.desc}</p>
-                            </div>
-                            <ArrowRight className="w-4 h-4 text-primary opacity-0 group-hover:opacity-100 transition shrink-0" />
-                          </Link>
-                        );
-                      }
-
-                      // Internships item: clicking toggles For Candidates, For Educators, For Corporates
-                      return (
-                        <div
-                          key={idx}
-                          className="rounded-2xl border border-blue-200/80 bg-blue-50/30 p-3.5 transition-all"
-                        >
-                          <button
-                            type="button"
-                            onClick={() => setInternshipsSubOpen(!internshipsSubOpen)}
-                            className="w-full flex items-center gap-3.5 text-left cursor-pointer group focus:outline-none"
-                          >
-                            <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0 shadow-xs">
-                              <IconComponent className="w-5 h-5" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center justify-between gap-2">
-                                <div className="flex items-center gap-2">
-                                  <span className="text-xs font-bold text-slate-900 group-hover:text-primary transition">
-                                    {svc.title}
-                                  </span>
-                                  <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full border ${svc.badgeColor}`}>
-                                    {svc.badge}
-                                  </span>
-                                </div>
-                                <ChevronDown
-                                  className={`w-4 h-4 text-primary transition-transform duration-200 ${
-                                    internshipsSubOpen ? 'rotate-180' : ''
+                          <div className="space-y-1.5">
+                            {SERVICE_PILLARS.map((pillar) => {
+                              const IconComp = pillar.icon;
+                              const isSelected = activeService.id === pillar.id;
+                              return (
+                                <Link
+                                  key={pillar.id}
+                                  to={pillar.to}
+                                  onMouseEnter={() => setActiveServiceId(pillar.id)}
+                                  onFocus={() => setActiveServiceId(pillar.id)}
+                                  onClick={() => setServicesDropdownOpen(false)}
+                                  className={`flex items-center gap-3 p-3 rounded-2xl transition-all duration-150 group border ${
+                                    isSelected
+                                      ? 'bg-white border-slate-200 shadow-sm'
+                                      : 'bg-transparent border-transparent hover:bg-white/60'
                                   }`}
-                                />
-                              </div>
-                              <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">{svc.desc}</p>
-                            </div>
-                          </button>
-
-                          {/* 3 Audience Differentiations (Revealed when Internships is clicked) */}
-                          {internshipsSubOpen && (
-                            <div className="mt-3 pt-3 border-t border-blue-200/60 space-y-2.5 animate-in fade-in duration-150">
-                              <div className="grid grid-cols-3 gap-2">
-                                {internshipAudiences.map((aud) => {
-                                  const AudIcon = aud.icon;
-                                  return (
-                                    <Link
-                                      key={aud.title}
-                                      to={aud.to}
-                                      onClick={() => {
-                                        setServicesDropdownOpen(false);
-                                        setInternshipsSubOpen(false);
-                                      }}
-                                      className="p-2.5 rounded-xl bg-white hover:bg-primary hover:text-white border border-slate-200 hover:border-primary transition group flex flex-col gap-1 shadow-xs"
+                                >
+                                  <div
+                                    className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                                      isSelected
+                                        ? 'bg-primary text-white shadow-xs'
+                                        : 'bg-white border border-slate-200 text-slate-600 group-hover:text-primary'
+                                    }`}
+                                  >
+                                    <IconComp className="w-4 h-4" />
+                                  </div>
+                                  <div className="flex-1 min-w-0">
+                                    <div
+                                      className={`text-[13px] font-bold leading-snug ${
+                                        isSelected ? 'text-primary' : 'text-slate-900'
+                                      }`}
                                     >
-                                      <div className="flex items-center gap-1.5">
-                                        <AudIcon className="w-3.5 h-3.5 text-primary group-hover:text-secondary shrink-0" />
-                                        <span className="text-[11px] font-bold text-slate-900 group-hover:text-white leading-tight">
-                                          {aud.title}
-                                        </span>
-                                      </div>
-                                      <span className="text-[10px] text-slate-500 group-hover:text-blue-100 leading-tight">
-                                        {aud.desc}
-                                      </span>
-                                    </Link>
-                                  );
-                                })}
-                              </div>
-                              <Link
-                                to={svc.to}
-                                onClick={() => {
-                                  setServicesDropdownOpen(false);
-                                  setInternshipsSubOpen(false);
-                                }}
-                                className="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-primary text-[11px] font-bold text-primary transition"
-                              >
-                                <span>Explore Complete Internships Overview, FAQs &amp; Form</span>
-                                <ArrowRight className="w-3.5 h-3.5" />
-                              </Link>
-                            </div>
-                          )}
+                                      {pillar.title}
+                                    </div>
+                                    <div className="text-[11px] text-slate-500 truncate mt-0.5">
+                                      {pillar.subtitle}
+                                    </div>
+                                  </div>
+                                  <ChevronRight
+                                    className={`w-4 h-4 shrink-0 transition-transform ${
+                                      isSelected
+                                        ? 'text-primary translate-x-0.5'
+                                        : 'text-slate-300 opacity-0 group-hover:opacity-100'
+                                    }`}
+                                  />
+                                </Link>
+                              );
+                            })}
+                          </div>
                         </div>
-                      );
-                    })}
-                  </div>
+
+                        <div className="mt-4 pt-3 border-t border-slate-200/70 px-2">
+                          <Link
+                            to="/contact"
+                            onClick={() => setServicesDropdownOpen(false)}
+                            className="text-[11px] font-semibold text-slate-600 hover:text-primary inline-flex items-center gap-1.5 transition"
+                          >
+                            <span>Need a custom institutional setup?</span>
+                            <ArrowRight className="w-3 h-3" />
+                          </Link>
+                        </div>
+                      </div>
+
+                      {/* Right Column: Contextual Detail & Pathways Panel */}
+                      <div className="col-span-7 bg-white p-5 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                            <span className="text-xs font-bold text-slate-900">
+                              {activeService.panelTitle}
+                            </span>
+                            <Link
+                              to={activeService.to}
+                              onClick={() => setServicesDropdownOpen(false)}
+                              className="text-[11px] font-bold text-primary hover:underline inline-flex items-center gap-1"
+                            >
+                              <span>{activeService.panelLinkLabel}</span>
+                              <ArrowRight className="w-3 h-3" />
+                            </Link>
+                          </div>
+
+                          <div className="space-y-2">
+                            {activeService.panelItems.map((sub) => {
+                              const SubIcon = sub.icon;
+                              return (
+                                <Link
+                                  key={sub.title}
+                                  to={sub.to}
+                                  onClick={() => setServicesDropdownOpen(false)}
+                                  className="flex items-start gap-3.5 p-3 rounded-2xl border border-transparent hover:border-slate-200 hover:bg-slate-50/80 transition-all group"
+                                >
+                                  <div className="w-9 h-9 rounded-xl bg-blue-50/90 border border-blue-100 text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors mt-0.5">
+                                    <SubIcon className="w-4 h-4" />
+                                  </div>
+                                  <div className="flex-1 min-w-0">
+                                    <div className="flex items-center justify-between gap-2">
+                                      <span className="text-[13px] font-bold text-slate-900 group-hover:text-primary transition">
+                                        {sub.title}
+                                      </span>
+                                      <ArrowRight className="w-3.5 h-3.5 text-primary opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shrink-0" />
+                                    </div>
+                                    <p className="text-[11.5px] text-slate-500 mt-0.5 leading-relaxed">
+                                      {sub.desc}
+                                    </p>
+                                  </div>
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        <div className="mt-4 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
+                          <span className="text-[11px] font-medium text-slate-600">
+                            {activeService.panelFooterText}
+                          </span>
+                          <Link
+                            to={activeService.to}
+                            onClick={() => setServicesDropdownOpen(false)}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-white text-[11px] font-bold hover:bg-primary-dark transition shrink-0"
+                          >
+                            <span>Explore</span>
+                            <ArrowRight className="w-3 h-3 text-secondary" />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Features Dropdown Menu */}
+            {/* FEATURES MEGA-MENU */}
             <div
               ref={featuresRef}
               className="relative flex items-center"
@@ -423,75 +472,75 @@ export default function Navbar() {
                 />
               </button>
 
-              {/* Solid Theme-Matched Features Dropdown Card (100% Opaque bg-white) */}
               {featuresDropdownOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2.5 z-[100]">
-                  <div className="w-[600px] bg-white rounded-3xl shadow-[0_20px_50px_rgba(15,23,42,0.18),0_4px_16px_rgba(15,23,42,0.08)] border border-slate-200 p-5 relative animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 z-[100]">
+                  <div className="w-[650px] bg-white rounded-3xl shadow-[0_24px_60px_-12px_rgba(15,23,42,0.18),0_4px_16px_-2px_rgba(15,23,42,0.06)] border border-slate-200/90 p-5 relative animate-in fade-in slide-in-from-top-2 duration-150">
                     {/* Top Pointer Notch */}
                     <div className="w-3 h-3 bg-white border-t border-l border-slate-200 rotate-45 absolute -top-1.5 left-1/2 -translate-x-1/2" />
 
-                  {/* Dropdown Header */}
-                  <div className="flex items-center justify-between pb-3 mb-2 border-b border-slate-100 relative z-10">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-secondary" />
-                      <span className="text-[11px] font-bold text-slate-500 tracking-wider uppercase">
-                        PLATFORM CAPABILITIES & MODULES
+                    {/* Header */}
+                    <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                      <div className="flex items-center gap-2">
+                        <span className="w-2 h-2 rounded-full bg-primary" />
+                        <span className="text-[11px] font-bold text-slate-500 tracking-wider uppercase">
+                          Platform Capabilities
+                        </span>
+                      </div>
+                      <span className="text-[10px] font-semibold bg-blue-50 text-primary border border-blue-200 px-2.5 py-0.5 rounded-full">
+                        Enterprise SLA
                       </span>
                     </div>
-                    <span className="text-[10px] font-bold bg-primary text-white px-2.5 py-0.5 rounded-full shadow-xs">
-                      SLA Guaranteed
-                    </span>
-                  </div>
 
-                  {/* 2x2 Feature Cards Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 relative z-10">
-                    {featureItems.map((item, idx) => {
-                      const IconComponent = item.icon;
-                      return (
-                        <Link
-                          key={idx}
-                          to={item.to}
-                          onClick={() => setFeaturesDropdownOpen(false)}
-                          className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white hover:bg-slate-50 transition-all duration-200 border border-slate-100 hover:border-slate-200 group relative shadow-xs"
-                        >
-                          <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200/60 text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white group-hover:scale-105 transition-all duration-200 shadow-xs">
-                            <IconComponent className="w-5 h-5" />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="text-xs font-bold text-slate-900 group-hover:text-primary transition leading-snug">
-                                {item.title}
-                              </span>
-                              <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded-full border ${item.badgeColor}`}>
-                                {item.badge}
-                              </span>
+                    {/* Crisp 2x2 Grid */}
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {FEATURE_ITEMS.map((item, idx) => {
+                        const IconComponent = item.icon;
+                        return (
+                          <Link
+                            key={idx}
+                            to={item.to}
+                            onClick={() => setFeaturesDropdownOpen(false)}
+                            className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50/40 hover:bg-slate-50 transition-all duration-150 border border-slate-100 hover:border-slate-200 group"
+                          >
+                            <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
+                              <IconComponent className="w-4 h-4" />
                             </div>
-                            <p className="text-[11px] text-slate-500 mt-1 leading-snug">
-                              {item.desc}
-                            </p>
-                          </div>
-                          <ArrowRight className="w-3.5 h-3.5 text-primary opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 mt-1 shrink-0" />
-                        </Link>
-                      );
-                    })}
-                  </div>
-
-                  {/* Dropdown Footer Strip (Solid light theme) */}
-                  <div className="mt-3.5 p-3 px-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between relative z-10">
-                    <div className="flex items-center gap-2">
-                      <Sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
-                      <span className="text-[11px] text-slate-600 font-medium">Looking for custom hardware or on-premise servers?</span>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-[13px] font-bold text-slate-900 group-hover:text-primary transition leading-snug">
+                                  {item.title}
+                                </span>
+                                <span className="text-[10px] font-semibold text-slate-400">
+                                  {item.tag}
+                                </span>
+                              </div>
+                              <p className="text-[11.5px] text-slate-500 mt-1 leading-relaxed">
+                                {item.desc}
+                              </p>
+                            </div>
+                          </Link>
+                        );
+                      })}
                     </div>
-                    <Link
-                      to="/contact"
-                      onClick={() => setFeaturesDropdownOpen(false)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-white text-[11px] font-bold hover:bg-primary-dark transition shadow-xs shrink-0"
-                    >
-                      <span>Get Blueprint</span>
-                      <ArrowRight className="w-3 h-3 text-secondary" />
-                    </Link>
+
+                    {/* Footer Strip */}
+                    <div className="mt-4 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
+                        <span className="text-[11px] text-slate-600 font-medium">
+                          Looking for custom hardware or on-premise exam clusters?
+                        </span>
+                      </div>
+                      <Link
+                        to="/contact"
+                        onClick={() => setFeaturesDropdownOpen(false)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-white text-[11px] font-bold hover:bg-primary-dark transition shadow-xs shrink-0"
+                      >
+                        <span>Get Blueprint</span>
+                        <ArrowRight className="w-3 h-3 text-secondary" />
+                      </Link>
+                    </div>
                   </div>
-                </div>
                 </div>
               )}
             </div>
@@ -500,7 +549,7 @@ export default function Navbar() {
             <NavItem to="/about">About Us</NavItem>
           </nav>
 
-          {/* Right CTA Action (Standardized h-10 alignment) */}
+          {/* Right CTA Action */}
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <Link to="/contact">
               <Button variant="primary" className="h-10 px-5 text-sm font-semibold shadow-md shadow-primary/20">
@@ -511,12 +560,6 @@ export default function Navbar() {
 
           {/* Mobile Menu Toggle Button */}
           <div className="lg:hidden flex items-center gap-2">
-            <Link
-              to="/contact"
-              className="p-2 rounded-lg text-slate-600 hover:text-primary"
-            >
-              <User className="w-5 h-5 text-primary" />
-            </Link>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -533,9 +576,11 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <div className="lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-3 animate-in fade-in slide-in-from-top-2">
           <div className="space-y-1">
-            <NavItem to="/" onClick={() => setMobileMenuOpen(false)}>Home</NavItem>
+            <NavItem to="/" onClick={() => setMobileMenuOpen(false)}>
+              Home
+            </NavItem>
 
-            {/* Mobile Services Collapsible Accordion */}
+            {/* Mobile Services Accordion */}
             <div className="py-1">
               <button
                 type="button"
@@ -543,66 +588,63 @@ export default function Navbar() {
                 className="w-full flex items-center justify-between py-2 text-sm font-medium text-slate-700"
               >
                 <span>Services</span>
-                <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${mobileServicesOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown
+                  className={`w-4 h-4 text-slate-400 transition-transform ${
+                    mobileServicesOpen ? 'rotate-180' : ''
+                  }`}
+                />
               </button>
 
               {mobileServicesOpen && (
                 <div className="pl-4 pr-2 py-2 space-y-2 border-l-2 border-primary/30 my-1 bg-slate-50/60 rounded-r-xl">
-                  <Link
-                    to="/hackathon"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block py-1.5"
-                  >
-                    <div className="text-xs font-bold text-slate-800">Hackathon Portal</div>
-                    <div className="text-[10px] text-slate-500">Registration, QR check-in &amp; live judging</div>
-                  </Link>
-                  <Link
-                    to="/coding-exams"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block py-1.5"
-                  >
-                    <div className="text-xs font-bold text-slate-800">Coding Assessment</div>
-                    <div className="text-[10px] text-slate-500">Proctored 40+ language evaluation engine</div>
-                  </Link>
-                  <div className="pt-1 border-t border-slate-200/70">
-                    <Link
-                      to="/internships"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block py-1 text-xs font-bold text-primary"
-                    >
-                      Internships Overview →
-                    </Link>
-                    <div className="pl-2.5 space-y-1 mt-1">
-                      {internshipAudiences.map((aud) => (
-                        <Link
-                          key={aud.title}
-                          to={aud.to}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="block py-1 text-[11px] font-medium text-slate-700 hover:text-primary"
-                        >
-                          • {aud.title}
-                        </Link>
-                      ))}
+                  {SERVICE_PILLARS.map((pillar) => (
+                    <div key={pillar.id} className="py-1">
+                      <Link
+                        to={pillar.to}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="block"
+                      >
+                        <div className="text-xs font-bold text-slate-800">{pillar.title}</div>
+                        <div className="text-[10px] text-slate-500">{pillar.subtitle}</div>
+                      </Link>
+                      {pillar.id === 'internships' && (
+                        <div className="pl-2.5 space-y-1 mt-1.5 border-l border-slate-200">
+                          {pillar.panelItems.map((aud) => (
+                            <Link
+                              key={aud.title}
+                              to={aud.to}
+                              onClick={() => setMobileMenuOpen(false)}
+                              className="block py-0.5 text-[11px] font-medium text-primary hover:underline"
+                            >
+                              {aud.title}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
                     </div>
-                  </div>
+                  ))}
                 </div>
               )}
             </div>
 
-            {/* Mobile Features Collapsible Accordion */}
+            {/* Mobile Features Accordion */}
             <div className="py-1">
               <button
                 type="button"
                 onClick={() => setMobileFeaturesOpen(!mobileFeaturesOpen)}
                 className="w-full flex items-center justify-between py-2 text-sm font-medium text-slate-700"
               >
-                <span>Features & Services</span>
-                <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${mobileFeaturesOpen ? 'rotate-180' : ''}`} />
+                <span>Features</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-slate-400 transition-transform ${
+                    mobileFeaturesOpen ? 'rotate-180' : ''
+                  }`}
+                />
               </button>
 
               {mobileFeaturesOpen && (
                 <div className="pl-4 pr-2 py-2 space-y-2 border-l-2 border-primary/30 my-1 bg-slate-50/60 rounded-r-xl">
-                  {featureItems.map((item, idx) => (
+                  {FEATURE_ITEMS.map((item, idx) => (
                     <Link
                       key={idx}
                       to={item.to}
@@ -617,8 +659,12 @@ export default function Navbar() {
               )}
             </div>
 
-            <NavItem to="/how-it-works" onClick={() => setMobileMenuOpen(false)}>Workflow</NavItem>
-            <NavItem to="/about" onClick={() => setMobileMenuOpen(false)}>About Us</NavItem>
+            <NavItem to="/how-it-works" onClick={() => setMobileMenuOpen(false)}>
+              Workflow
+            </NavItem>
+            <NavItem to="/about" onClick={() => setMobileMenuOpen(false)}>
+              About Us
+            </NavItem>
           </div>
 
           <div className="pt-4 border-t border-slate-100 flex flex-col gap-2.5">
