@@ -23,7 +23,7 @@ export default function App() {
             <Route path="/hackathon" element={<HackathonPage />} />
             <Route path="/coding-exams" element={<CodingExamsPage />} />
             <Route path="/internships" element={<InternshipsPage />} />
-            <Route path="/admin" element={<AdminPage />} />
+            <Route path="/sadmin" element={<AdminPage />} />
             <Route path="/product-incubation" element={<ProductIncubationPage />} />
             <Route path="/how-it-works" element={<HowItWorksPage />} />
             <Route path="/about" element={<AboutPage />} />
