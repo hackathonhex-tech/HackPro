@@ -33,6 +33,57 @@ export default function Navbar() {
   const servicesRef = useRef(null);
   const featuresRef = useRef(null);
   const profileRef = useRef(null);
+  const servicesCloseTimer = useRef(null);
+  const featuresCloseTimer = useRef(null);
+
+  const openServicesMenu = () => {
+    if (servicesCloseTimer.current) {
+      clearTimeout(servicesCloseTimer.current);
+      servicesCloseTimer.current = null;
+    }
+    if (featuresCloseTimer.current) {
+      clearTimeout(featuresCloseTimer.current);
+      featuresCloseTimer.current = null;
+    }
+    setFeaturesDropdownOpen(false);
+    setServicesDropdownOpen(true);
+  };
+
+  const closeServicesMenuDelayed = () => {
+    if (servicesCloseTimer.current) clearTimeout(servicesCloseTimer.current);
+    servicesCloseTimer.current = setTimeout(() => {
+      setServicesDropdownOpen(false);
+      setInternshipsSubOpen(false);
+    }, 180);
+  };
+
+  const openFeaturesMenu = () => {
+    if (featuresCloseTimer.current) {
+      clearTimeout(featuresCloseTimer.current);
+      featuresCloseTimer.current = null;
+    }
+    if (servicesCloseTimer.current) {
+      clearTimeout(servicesCloseTimer.current);
+      servicesCloseTimer.current = null;
+    }
+    setServicesDropdownOpen(false);
+    setInternshipsSubOpen(false);
+    setFeaturesDropdownOpen(true);
+  };
+
+  const closeFeaturesMenuDelayed = () => {
+    if (featuresCloseTimer.current) clearTimeout(featuresCloseTimer.current);
+    featuresCloseTimer.current = setTimeout(() => {
+      setFeaturesDropdownOpen(false);
+    }, 180);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (servicesCloseTimer.current) clearTimeout(servicesCloseTimer.current);
+      if (featuresCloseTimer.current) clearTimeout(featuresCloseTimer.current);
+    };
+  }, []);
 
   // Track window scroll for dynamic top navbar logo and compact state
   useEffect(() => {
@@ -183,15 +234,19 @@ export default function Navbar() {
             <div
               ref={servicesRef}
               className="relative flex items-center"
-              onMouseEnter={() => setServicesDropdownOpen(true)}
-              onMouseLeave={() => {
-                setServicesDropdownOpen(false);
-                setInternshipsSubOpen(false);
-              }}
+              onMouseEnter={openServicesMenu}
+              onMouseLeave={closeServicesMenuDelayed}
             >
               <button
                 type="button"
-                onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
+                onClick={() => {
+                  if (servicesDropdownOpen) {
+                    setServicesDropdownOpen(false);
+                    setInternshipsSubOpen(false);
+                  } else {
+                    openServicesMenu();
+                  }
+                }}
                 className={`h-10 px-3.5 rounded-xl flex items-center gap-1.5 text-sm transition-all duration-150 whitespace-nowrap focus:outline-none ${
                   isServicesActive || servicesDropdownOpen
                     ? 'text-primary font-semibold bg-primary-50'
@@ -207,8 +262,9 @@ export default function Navbar() {
               </button>
 
               {servicesDropdownOpen && (
-                <div className={`absolute ${scrolled ? 'top-[44px]' : 'top-[48px]'} left-1/2 -translate-x-1/2 w-[560px] bg-white rounded-3xl shadow-[0_20px_50px_rgba(15,23,42,0.18),0_4px_16px_rgba(15,23,42,0.08)] border border-slate-200 p-5 z-[100] animate-in fade-in slide-in-from-top-2 duration-150`}>
-                  <div className="w-3 h-3 bg-white border-t border-l border-slate-200 rotate-45 absolute -top-1.5 left-1/2 -translate-x-1/2" />
+                <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2.5 z-[100]">
+                  <div className="w-[560px] bg-white rounded-3xl shadow-[0_20px_50px_rgba(15,23,42,0.18),0_4px_16px_rgba(15,23,42,0.08)] border border-slate-200 p-5 relative animate-in fade-in slide-in-from-top-2 duration-150">
+                    <div className="w-3 h-3 bg-white border-t border-l border-slate-200 rotate-45 absolute -top-1.5 left-1/2 -translate-x-1/2" />
 
                   <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
                     <div className="flex items-center gap-2">
@@ -332,6 +388,7 @@ export default function Navbar() {
                       );
                     })}
                   </div>
+                  </div>
                 </div>
               )}
             </div>
@@ -340,12 +397,18 @@ export default function Navbar() {
             <div
               ref={featuresRef}
               className="relative flex items-center"
-              onMouseEnter={() => setFeaturesDropdownOpen(true)}
-              onMouseLeave={() => setFeaturesDropdownOpen(false)}
+              onMouseEnter={openFeaturesMenu}
+              onMouseLeave={closeFeaturesMenuDelayed}
             >
               <button
                 type="button"
-                onClick={() => setFeaturesDropdownOpen(!featuresDropdownOpen)}
+                onClick={() => {
+                  if (featuresDropdownOpen) {
+                    setFeaturesDropdownOpen(false);
+                  } else {
+                    openFeaturesMenu();
+                  }
+                }}
                 className={`h-10 px-3.5 rounded-xl flex items-center gap-1.5 text-sm transition-all duration-150 whitespace-nowrap focus:outline-none ${
                   isFeatureActive || featuresDropdownOpen
                     ? 'text-primary font-semibold bg-primary-50'
@@ -362,9 +425,10 @@ export default function Navbar() {
 
               {/* Solid Theme-Matched Features Dropdown Card (100% Opaque bg-white) */}
               {featuresDropdownOpen && (
-                <div className={`absolute ${scrolled ? 'top-[44px]' : 'top-[48px]'} left-1/2 -translate-x-1/2 w-[600px] bg-white rounded-3xl shadow-[0_20px_50px_rgba(15,23,42,0.18),0_4px_16px_rgba(15,23,42,0.08)] border border-slate-200 p-5 z-[100] animate-in fade-in slide-in-from-top-2 duration-150`}>
-                  {/* Top Pointer Notch */}
-                  <div className="w-3 h-3 bg-white border-t border-l border-slate-200 rotate-45 absolute -top-1.5 left-1/2 -translate-x-1/2" />
+                <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2.5 z-[100]">
+                  <div className="w-[600px] bg-white rounded-3xl shadow-[0_20px_50px_rgba(15,23,42,0.18),0_4px_16px_rgba(15,23,42,0.08)] border border-slate-200 p-5 relative animate-in fade-in slide-in-from-top-2 duration-150">
+                    {/* Top Pointer Notch */}
+                    <div className="w-3 h-3 bg-white border-t border-l border-slate-200 rotate-45 absolute -top-1.5 left-1/2 -translate-x-1/2" />
 
                   {/* Dropdown Header */}
                   <div className="flex items-center justify-between pb-3 mb-2 border-b border-slate-100 relative z-10">
@@ -427,6 +491,7 @@ export default function Navbar() {
                       <ArrowRight className="w-3 h-3 text-secondary" />
                     </Link>
                   </div>
+                </div>
                 </div>
               )}
             </div>
